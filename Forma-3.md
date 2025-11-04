@@ -127,6 +127,8 @@ Puis on lance le jeu et on saute dans le vide.
 
 On verra qu'on a bien "Mort" qui vient de s'afficher au moment où on touche notre zone.
 
+### Signal
+
 Ce qu'on viens d'utiliser ici c'est ce qu'on appel un signal.
 
 <img width="245" height="70" alt="image" src="https://github.com/user-attachments/assets/9fe9e5d6-995b-45db-bb04-1dcae5fbc998" />
@@ -139,6 +141,8 @@ Ici le signal (le petit logo rouge
 Et on voit qu'il possède un slot (le petit logo vert
 <img width="26" height="23" alt="image" src="https://github.com/user-attachments/assets/5bdcfa62-f809-46b4-ba1d-2dd7aca48b69" />
 ) qui est une méthode qui sera appelée à chaque fois que le signal est emis. On peut avoir plusieurs slot pour un même signal. L'inverse est aussi vrai même si ça à moins d'intérêt.
+
+---
 
 Maintenant on aimerait que notre personnage respawn quand il touche la zone.
 Pour cela va utiliser le paramètre du signal, il correspond ici au body qui viens d'entrer dans la zone.
