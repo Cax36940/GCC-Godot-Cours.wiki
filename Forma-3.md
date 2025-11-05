@@ -238,5 +238,257 @@ On viens ici de cast Body sous le type Player. Ainsi, en tapant `player`suivi d'
 
 <img width="412" height="197" alt="image" src="https://github.com/user-attachments/assets/8bf5b145-e18c-4734-a3b3-1641d94a4cfe" />
 
+# Ennemie
 
+Nous allons maintenant créer un ennemi assez simple sur lequel on peut sauter comme dans Mario.
+
+## Scène Enemy
+Tout d'abord on va créer la scène ennemi.
+Cet ennemi va être composé d'un StaticBody2D à la racine, puis de trois enfants, un sprite, une collision2D et un animation player.
+
+Le fichier pour le sprite de l'ennemi est accessible si dessous, ou alors il peut être trouvé sur le discord GCC dans le channel #godot.
+
+<img width="112" height="32" alt="Enemy" src="https://github.com/user-attachments/assets/191e0ddf-4fde-45f4-87c2-59bec3c3f2ca" />
+
+On choisi une collision rectangulaire.
+On se retrouve alors avec ceci:
+
+<img width="1317" height="585" alt="image" src="https://github.com/user-attachments/assets/1562c65b-56fe-482d-8429-aa0b5b49e974" />
+
+### Animation
+On va ajouter une animation sur notre ennemi.
+Cliquez sur le sprite, puis on va mettre le HFrame à 7.
+Il faut recentrer l'ennemi. Essayez de positionner le sprite de sorte que le bas de l'ennemi soit en (0, 0) comme haut dessus.
+
+<img width="275" height="254" alt="image" src="https://github.com/user-attachments/assets/7da8b7b3-0ab2-45c9-b546-76121890e286" />
+
+Puis on va créer une animation d'Idle pour notre ennemi.
+L'animation tourne en boucle, elle a une durée de 0.7 seconde. On tourne l'animation à 10 FPS, ce qui signifie qu'on met 0.1 seconde entre chaque frame.
+
+<img width="1354" height="240" alt="image" src="https://github.com/user-attachments/assets/21095718-547a-439f-9627-86a5108e514d" />
+
+Puis on ajoute no keyframe en cliquant sur la clé à côté de Frame dans le paramètre de notre Sprite : 
+
+<img width="258" height="298" alt="image" src="https://github.com/user-attachments/assets/4756cd59-b4cc-424f-ab54-7c160b0b0824" />
+
+En cliquant plusieurs fois on peut ajouter nos différentes frames.
+
+Enfin, on ajoute un script pour lancer l'animation dans la racine de notre ennemi : 
+
+```gdscript
+extends StaticBody2D
+
+@onready var animation_player : AnimationPlayer = $AnimationPlayer
+
+func _ready() -> void:
+	animation_player.current_animation = "Idle"
+```
+---
+
+Yay ! On peut maintenant placer notre ennemi dans la scène principale et quand on lance le jeu on le retrouve à faire des tout petit saut.
+
+<img width="204" height="134" alt="image" src="https://github.com/user-attachments/assets/01c9e215-4c83-428b-b646-532eabdc11fd" />
+
+Maintenant on peut que quand on saute sur cette ennemi il DISPARAISSE.
+
+Pour cela on va réutiliser ce qu'on a apprit tout à l'heure et on va ajouter une Area2D dans le Player en dessous de ses pieds.
+
+On commence à connaitre l'affaire. On ajoute une Area2D avec une collisionShape rectangulaire dans le joueur.
+
+<img width="285" height="268" alt="image" src="https://github.com/user-attachments/assets/c50a7d7e-c735-4556-835d-428008fabe6b" />
+
+On la place sous les pieds du joueur : 
+
+<img width="781" height="289" alt="image" src="https://github.com/user-attachments/assets/091e4638-8e51-4775-9469-c3a8a95482d8" />
+
+Il est à noté qu'on peut modifier la couleur de la collision shape à droite dans Debug Color.
+
+<img width="371" height="826" alt="image" src="https://github.com/user-attachments/assets/a2af5912-9b21-4ed4-a4ee-f0b8454c8eb0" />
+
+Cela est invisible pour le joueur mais pour nous les développeur c'est utile pour bien visualiser quelle shape fais quoi.
+Quand on en a beaucoup et quelle sont toute de la même couleur bleue on peut s'y perdre.
+
+Maintenant si on saute sur l'ennemi dans le jeu il ne se passe rien.
+C'est normal nous n'avons aucun code pour gérer cela.
+On va donc faire comme pour la zone de mort et utiliser un signal de l'Area2D.
+
+On clique sur l'Area2D du joueur, on clique sur l'onglet Noeud dans le panneau à droite et on va reprendre le même signal que tout à l'heure c'est à dire `body_entered`.
+
+<img width="304" height="349" alt="image" src="https://github.com/user-attachments/assets/627de72b-ebd3-4400-9782-f71a03e9911a" />
+
+
+Cette fois-ci il va venir s'attacher au script du joueur.
+
+<img width="424" height="529" alt="image" src="https://github.com/user-attachments/assets/071ae6dc-6ad7-4e45-b2fd-a26b5145f476" />
+
+On retrouve la même fonction que tout à l'heure qui vient d'apparaître dans le joueur.
+
+```gdscript
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	print("Bonjour")
+	pass # Replace with function body.
+```
+
+On peut là aussi ajouter un print pour voir ce qu'il se passe.
+On voit que ça print plusieurs fois "Bonjour".
+
+<img width="104" height="149" alt="image" src="https://github.com/user-attachments/assets/0cdbad9e-eb41-4b51-8de6-add0265065cc" />
+
+ça le print même plus que ce à quoi on pourrait s'attendre.
+
+Un truc qui peut être bien c'est qu'on peut print le nom du body avec lequel on a collisionner.
+
+```gdscript
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	print(body.name)
+```
+
+<img width="97" height="145" alt="image" src="https://github.com/user-attachments/assets/cd9be0eb-f678-4f1d-a3ef-01957ecef551" />
+
+Et là on se rend compte que l'Area collisionne aussi avec le joueur.
+En effet l'Area et en intersection avec la collision du joueur et cela peut avoir un comportement inattendu.
+Cela est dû au fait que la manière qu'on est en train de faire est un peu sale, mais qu'on cherche des excuse pour vous faire manipuler des Area :D 
+Si vous voulez avoir un système de gestion de collision un peu plus propre vous pouvez vous référer à la documentation Godot qui gère les collisions avec du code plutôt qu'avec un Area.
+
+[Jumping and squashing monsters](https://docs.godotengine.org/en/stable/getting_started/first_3d_game/06.jump_and_squash.html#coding-the-squash-mechanic)
+
+Avant de faire disparaître notre monstre il faudrait filtrer un peu la détection de ce sur quoi on saute, auquel cas on vas faire disparaitre tout ce sur quoi on saute.
+
+Pour ça on va réutiliser le typage.
+Dans notre ennemi on ajoute le nom de classe Enemy : 
+
+<img width="233" height="132" alt="image" src="https://github.com/user-attachments/assets/5884bedf-3862-4093-bffe-21c0011fd775" />
+
+On pense à sauvegarder. Puis on peut ajouter une condition dans notre slot.
+
+```gdscript
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body is Enemy:
+		print(body.name)
+```
+
+Maintenant, on a bien le print qui ne se déclanche que quand on saute sur l'ennemi.
+Pour faire disparaître l'ennemi il faut appeler la méthode `queue_free` : 
+
+```gdscript
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body is Enemy:
+		body.queue_free()
+```
+Cela supprimera entièrement l'entité du jeu.
+Finalement on peut ajouter un petit saut une fois qu'on a tuer l'ennemi.
+
+```
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body is Enemy:
+		body.queue_free()
+		velocity.y = JUMP_VELOCITY / 2
+```
+
+
+## Spawner
+
+Comme on a un peu de temps supplémentaire on va rajouter un spawner.
+Pour cela on a besoin d'une scène toute simple. Il s'agit juste d'un Node2D.
+Tout le reste se fait par un script qu'on y attache.
+
+```gdscript
+extends Node2D
+
+@onready var enemy_scene : PackedScene = load("res://Enemy/enemy.tscn")
+
+func _ready() -> void:
+	for i in range(10):
+		var enemy : Enemy = enemy_scene.instantiate()
+		enemy.position.x = 100 * i
+		enemy.scale = Vector2(3., 3.)
+		add_child(enemy)
+
+```
+
+On va détailler le code point par point.
+La première ligne signifie qu'on hérite de Node2D, ça on est un peu habitué.
+
+Maintenant on créé une variable. Cette variable est une scène.
+Cela signifie que le concept / blueprint d'un enemy se trouve à l'intérieur de cette variable.
+On utilise la fonction `load` pour charger la ressource qui correspond à la scène de l'ennemi.
+Enfin on retrouve le mot clé @onready.
+On avait déjà croisé ce mot clé dans des scripts pour pouvoir enregistrer les enfants d'un noeud dans des variables.
+Comme les enfants sont chargé après leur parent. Il faut attendre onready pour assigner l'enfant à la variable.
+On a pu faire ça plus haut avec l'animation player de l'ennemi.
+
+Cette fois-ci le @onready à une autre fonction.
+Il est possible en jouant à des jeux que parfois il y ait des pics de lague quand on arrive dans une nouvelle zone, ou bien qu'on ennemi attaque pour la première fois. En fait, charger des fichiers depuis un SSD ça peut être long.
+Donc ce qui se passe ici c'est que ce chargement se fait au tout début du jeu.
+Comme ça le jeu met légèrement plus de temps à se lancer mais après on a aucun lague.
+
+Puis on arrive à notre fonction `_ready`.
+Dedans on a une boucle. On a pas vu les boucles mais en vrai c'est comme du python.
+range(10) ça correspond à la liste [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].
+En GDScript on parle d'Array et non de liste.
+Donc cette liste est de type `Array[int]`.
+Et donc on peut itérer sur n'importe quelle liste avec le mot clé `in`.
+
+Dans cette boucle on commence par créé une instance de la scène Enemy.
+On ne confond pas, la scène c'est vraiment le prototype de base, et chaque entité dans le jeu est une instance de cette scène.
+Puis sur cette instance on peut effectuer diverses transformations.
+On commence par ajouter une position. On se souvient que la variable position est une position relative au parent directe.
+Et on scale l'ennemi car ils étaient un peu petit.
+
+Finalement on ajoute l'Enemy en tant qu'enfant de notre Spawner.
+
+On peut alors venir placer notre Spawner dans le jeu sur une platforme par exemple.
+
+<img width="1014" height="415" alt="image" src="https://github.com/user-attachments/assets/aa11bb55-f98e-446c-a5bd-74b090732d09" />
+
+Et quand on lance on se retrouve avec une ligne d'ennemis sur lesquels on peut sauter successivement.
+
+<img width="952" height="441" alt="image" src="https://github.com/user-attachments/assets/23b11cc6-eff9-43c3-a4b0-c38236cc46bd" />
+
+Et voilà on a fini la forma !
+
+### Bonus
+
+En vrai je l'ajoute ici car on l'a vu dans la scéance et c'est important.
+Il y a un outil très pratique pour débugger les jeux.
+
+<img width="285" height="177" alt="image" src="https://github.com/user-attachments/assets/3fef9db9-5c8c-4375-b3b0-3fd17500a9be" />
+<img width="279" height="209" alt="image" src="https://github.com/user-attachments/assets/2daaa0bb-386b-40d9-b46a-5ab36f6a269c" />
+
+Quand on lance le jeu, on peu voir au dessus de l'arborescence de la scène que il y a deux onglets "Distant" et "Local" qui apparaissent.
+
+L'onglet "Local" correspond à la scène sur laquelle on est en train de travailler.
+Mais l'onglet "Distant" quant à lui possède l'arborescence entière de notre jeu en directe.
+
+<img width="282" height="521" alt="image" src="https://github.com/user-attachments/assets/2e7610c8-9497-4c96-90ed-9ee9fcc3b5e3" />
+
+Déjà on peut voir que même si dans notre scène initialement le Spawner est vide, en jeu on retrouve tout les ennemis dedans.
+C'est parsqu'on a utiliser "add_child" ce qui ajoute réellement l'instance de l'enemy comme enfant du Spawner.
+
+Dans cet onglet on peut aussi s'amuser un peu. Par exemple on peut modifier en directe les paramètres des noeuds.
+En cliquant sur le spawner on peut changer sa position dans le panneaux à droite.
+à noté que les modifications que l'on fait là ne sont valable que dans le jeu et laisse notre scène Locale inchangée dans l'éditeur.
+
+Par défaut le jeu s'ouvre dans une fenêtre à part. Cela peut être relou car quand on clique dans l'éditeur pour changer une valeur ça met le jeu en arrière plan.
+Pour cela on va dans l'onglet Game en haut : 
+
+<img width="921" height="162" alt="image" src="https://github.com/user-attachments/assets/71016563-1d44-488e-ada3-464ab02f4e17" />
+
+Puis on va sur les trois point et on coche le fait d'avoir le jeu dans notre fenêtre et on décoche le fait de lancer le jeu dans une fenêtre séparée : 
+
+<img width="378" height="129" alt="image" src="https://github.com/user-attachments/assets/4890bd49-137d-476c-8f1e-74ac702261c8" />
+
+jsp pourquoi mais là ça marche pas sur mon PC fix mais sinon sur mon pc portable ça marchait ;(
+
+Un usage utile est pour changer des variables par exemple.
+Dans le joueur on a la vitesse de saut par exemple.
+On ne peut pas la modifier dans le menu car elle est définie comme constante.
+Mais si on la définie comme variable on peut venir modifier la hauteur de saut pendant le jeu.
+```gdscript
+var JUMP_VELOCITY = -400.0
+```
+
+<img width="284" height="463" alt="image" src="https://github.com/user-attachments/assets/1d037153-2a4c-45b5-8d97-1336954d0ef7" />
+
+C'est super pratique, ça évite d'aller dans le code, de modifier une variable, de lancer le jeu, puis de se rendre compte que la variable est trop faible, et de recommencer. On peut désormais changer ça facilement.
 
