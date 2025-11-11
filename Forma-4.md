@@ -25,7 +25,7 @@ On va aborder dans cette séance une solution simple, probablement plus adapté 
 Dans un premier temps on va convertir notre spritesheet de base vers une spritesheet en niveau de gris.
 Pour cela j'utilise Gimp mais ça peut être fait dans beaucoup de software.
 
-<img width="1298" height="690" alt="image" src="https://github.com/user-attachments/assets/5dd28108-37dd-4674-b92b-f7791cbf6f78" />
+<img width="709" height="377" alt="image" src="https://github.com/user-attachments/assets/5dd28108-37dd-4674-b92b-f7791cbf6f78" />
 
 <img width="969" height="377" alt="image" src="https://github.com/user-attachments/assets/c491d55c-5ab1-47a5-a4b9-f04a1fb66bde" />
 
