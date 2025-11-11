@@ -131,7 +131,7 @@ Si on ne sait pas très bien comment se comporte la fonction `randi_range()`, da
 ```gdscript
 ● int randi_range(from: int, to: int)
 
-Returns a random signed 32-bit integer between from and to (inclusive). If to is lesser than from, they are swapped.
+# Returns a random signed 32-bit integer between from and to (inclusive). If to is lesser than from, they are swapped.
 ```
 
 Donc dans notre cas on va récupérer un entier aléatoire entre 0 et 2 inclus, donc un nombre aléatoire de la liste `[0, 1, 2]`.
