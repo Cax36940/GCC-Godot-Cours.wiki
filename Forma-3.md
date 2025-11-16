@@ -253,7 +253,7 @@ Le fichier pour le sprite de l'ennemi est accessible si dessous, ou alors il peu
 On choisi une collision rectangulaire.
 On se retrouve alors avec ceci:
 
-<img width="1317" height="585" alt="image" src="https://github.com/user-attachments/assets/1562c65b-56fe-482d-8429-aa0b5b49e974" />
+<img width="659" height="293" alt="image" src="https://github.com/user-attachments/assets/1562c65b-56fe-482d-8429-aa0b5b49e974" />
 
 ### Animation
 On va ajouter une animation sur notre ennemi.
@@ -265,7 +265,7 @@ Il faut recentrer l'ennemi. Essayez de positionner le sprite de sorte que le bas
 Puis on va créer une animation d'Idle pour notre ennemi.
 L'animation tourne en boucle, elle a une durée de 0.7 seconde. On tourne l'animation à 10 FPS, ce qui signifie qu'on met 0.1 seconde entre chaque frame.
 
-<img width="1354" height="240" alt="image" src="https://github.com/user-attachments/assets/21095718-547a-439f-9627-86a5108e514d" />
+<img width="677" height="120" alt="image" src="https://github.com/user-attachments/assets/21095718-547a-439f-9627-86a5108e514d" />
 
 Puis on ajoute no keyframe en cliquant sur la clé à côté de Frame dans le paramètre de notre Sprite : 
 
