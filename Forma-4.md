@@ -258,6 +258,55 @@ Il ne faut pas non plus oublier d'assigner la nouvelle valeur à notre variable 
 Dans cette fonction, à chaque fois que la valeur de `color` est modifiée, si on se trouve dans l'éditeur, alors on modifie la couleur du skin.
 Il ne reste plus qu'à sauvegarder. Et désormais, quand on change la couleur de l'ennemis dans l'éditeur, la modification apparait directement.
 
+# Score
+
+Maintenant nous allons faire un tout petit peu d'UI afin d'afficher un score. Et nous allons faire en sorte que quand on saute sur les ennemis le score augmente.
+
+## Ancrage
+Nous allons créer une nouvelle scène. Cette fois-ci le noeud racine sera un CanvasLayer. On y ajoute un ColorRect comme enfant.
+
+<img width="841" height="317" alt="image" src="https://github.com/user-attachments/assets/5c49b5a7-ec9b-4571-9915-d12864ddeeba" />
+
+On peut sauvegarder la scène, puis la placer dans notre scène principale.
+On se retrouve alors avec un carré blanc dans le coin de notre écran qui se déplace en même temps que la caméra.
+
+<img width="1146" height="666" alt="image" src="https://github.com/user-attachments/assets/b588907a-cb0b-42c3-831a-2f9c7f842e55" />
+
+Si on s'amuse à agrandir notre fenêtre de jeu avec le coin inférieur-droit ou bien avec le coin supérieur-gauche on se rend compte d'une chose, le carré reste à la même position par rapport au coin supérieur-gauche.
+
+Si, cette fois-ci on change les paramètres du carré pour que l'ancrage soit placé en bas à droite.
+
+<img width="284" height="506" alt="image" src="https://github.com/user-attachments/assets/c034f83d-7aea-446f-ace9-1e20a28f8461" />
+
+On remarquera que lorsqu'on change la taille de l'écran le carré gardera la même position par rapport au coin inférieur-droit.
+
+C'est ainsi qu'on peut simplement organiser des widgets dans l'UI.
+Ces noeuds placé dans l'UI héritent tous de la classe contrôle (noeud vert 
+<img width="78" height="24" alt="image" src="https://github.com/user-attachments/assets/de6c37d0-8d9d-44f9-ab7f-8a8c4d066cc4" />
+)
+
+On peut les placer dans l'UI avec une position d'ancrage qui restera fixe lorsqu'on change la taille de la fenêtre de jeu.
+Et on positionne le noeud à une position relative à son point d'ancrage. Cette position restera constante lorsque la fenêtre change de taille.
+
+## Label
+
+Nous voulons afficher un score. Nous allons donc supprimer le ColorRect et mettre un Label à la place.
+Les noeuds Label permettent d'afficher simplement du texte dans l'interface.
+Le texte peut être changé grâce au paramètre Text dans l'inspecteur à droite.
+
+<img width="588" height="208" alt="image" src="https://github.com/user-attachments/assets/4ca1374d-4dc3-4323-950c-06b86cc4d755" />
+<img width="264" height="259" alt="image" src="https://github.com/user-attachments/assets/c74ac024-1f87-47f6-8e1b-61db29731b4b" />
+
+La police d'écriture de base de Godot est un peu moche. Donc on va la remplacer.
+On peut aller dans les paramètres du Label sous Control > Theme Overrides -> Fonts
+
+<img width="262" height="500" alt="image" src="https://github.com/user-attachments/assets/ddb86e8d-f7ef-4f5c-92b4-13d032168001" />
+
+Et on peut y charger cette police d'écriture : [Press Start](https://dl.dafont.com/dl/?f=press_start)
+
+Une fois téléchargée, la police d'écrite peut être ajoutée au projet. Elle devrais apparaître quand on clique sur "Chargement Rapide..." lorsqu'on souhaite modifier la Font du Label.
+
+
 
 
 
