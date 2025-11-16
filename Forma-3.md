@@ -1,4 +1,4 @@
-La dernière fois on c'était quitté en ayant ajouté une tilemap afin de simplifier la création de terrain, et nous avions aussi ajouté des sprites et une animation sur notre joueur.
+La dernière fois on s'était quitté en ayant ajouté une tilemap afin de simplifier la création de terrain, et nous avions aussi ajouté des sprites et une animation sur notre joueur.
 
 Dans cette troisième formation Godot nous allons voir comment ajouter une zone de mort pour notre joueur.
 De plus, nous allons ajouter un ennemis sur lequel on pourra sauter à la manière d'un Mario.
