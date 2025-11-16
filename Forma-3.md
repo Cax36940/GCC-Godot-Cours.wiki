@@ -56,11 +56,11 @@ Puis vous pouvez supprimer le Node2D.
 
 Bon, maintenant on peut renommer le noeud (en *DeadZone* par exemple) et le sauvegarder dans un dossier.
 
-Si on regarde plus précisément on se rend compte qu'il y a un warning sur notre noeud.
+Si on regarde attentivement on peut se rendre compte qu'il y a un warning sur notre noeud.
 
 <img width="584" height="264" alt="image" src="https://github.com/user-attachments/assets/f9e3b971-b5fa-4849-a1f0-213cd3971c3d" />
 
-C'est un warning qu'on commence à connaître. Il manque une collision shape.
+C'est un warning qu'on commence à connaître. Il manque une _collision shape_.
 Puis une fois la CollisionShape2D ajoutée on peut sélectionner un RectangleShape2D pour nous servir de forme.
 
 <img width="492" height="270" alt="image" src="https://github.com/user-attachments/assets/773181eb-11b6-4b19-8e52-058de95de197" />
