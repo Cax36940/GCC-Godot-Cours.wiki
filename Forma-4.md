@@ -199,9 +199,13 @@ func _ready() -> void:
 		skin.modulate = color_array[type]
 	else :
 		skin.modulate = color
+
+	if type != Type.NONE:
+		score = score_array[type]
 ```
 
 On ajoute aussi une condition. Si notre couleur a été changée dans l'éditeur alors elle prend la priorité sur la couleur liée au type de l'ennemis.
+De même j'ai mis en sorte que, si on a un type de selectionné, alors le score a une valeur qui est attribuée. (ça nous sera utlise plus tard ne vous en faites pas)
 
 Maintenant on peut modifier directement la couleur depuis l'éditeur.
 
@@ -306,8 +310,147 @@ Et on peut y charger cette police d'écriture : [Press Start](https://dl.dafont.
 
 Une fois téléchargée, la police d'écrite peut être ajoutée au projet. Elle devrais apparaître quand on clique sur "Chargement Rapide..." lorsqu'on souhaite modifier la Font du Label.
 
+On se retrouve alors avec une police d'écriture plus proche de la direction artistique de notre jeu.
 
+<img width="343" height="106" alt="image" src="https://github.com/user-attachments/assets/eb163c99-1c6b-4911-ac58-2d00ec399a49" />
 
+On va juste mettre le texte par défaut du label à 0, pour évité d'avoir déjà un score positif avant même de démarrer.
 
+## Modifier le score
 
+On veut que lorsqu'on saute sur un ennemis, le score soit incrémenté du paramètre `score` stocké dans l'ennemi tué.
+Pour cela un petit setup est nécessaire afin que les choses puissent être expendable.
 
+Dans un premier temps on va exposer le label depuis l'UI.
+On ajoute un script à la racine de la scène UI avec ce code : 
+
+```gdscript
+extends CanvasLayer
+class_name UI
+
+@onready var score_label : Label = $Label
+```
+
+Rien de nouveau ici. On défini une classe propre à l'UI. Et on lui ajoute une variable qui correspond au label.
+
+Maintenant dans la scène World, qui est la scène principale, nous allons là aussi ajouter un script avec le code suivant : 
+
+```gdscript
+extends Node2D
+
+@export var ui : UI
+
+var total_score : int = 0
+
+func add_score(value : int):
+	total_score += value
+	ui.score_label.text = str(total_score)
+```
+
+Ici, on commence par définir une variable UI.
+Puis nous avons une variable qui stocke le score total.
+Enfin on a une méthode qui incrémente le score total d'une certaine valeur et update le texte du label afin qu'il affiche le score.
+La convertion d'un entier en String est effectué avec la fonction `str` comme en Python.
+
+On remarquera que cette fois-ci on export la variable ui au lieu d'utilisé `@onready`.
+Le code ci-dessous fonctionnerait totalement :
+```gdscript
+@onready var ui : UI = $UI
+```
+
+Mais je veux juste montrer ce qu'il est possible de faire.
+On peut exporte une variable d'une classe qu'on a créé.
+Alors, dans les paramère de notre noeud World on retrouve un paramètre pour l'UI.
+
+<img width="610" height="717" alt="image" src="https://github.com/user-attachments/assets/f3e0af29-62ea-46b3-80f8-9440ddb17c8f" />
+
+On peut alors voir tous les enfants de World de type UI, et on peut sélectionné le notre.
+Il s'agit d'une manière différente de sélectionné un noeud enfant.
+Cela n'a pas besoin de `@onready` car on est sûr que le noeud sélectionné existe.
+
+---
+
+La mort de l'ennemis est actuellement gérée dans le Player. Cette architecture n'est pas la plus pertinante dans notre cas, il vaut mieux que la mort de l'ennemi soit gérée... dans l'ennemi.
+
+On commence par ajouter une méthode de mort dans l'ennemi : 
+```gdscript
+func die():
+	queue_free()
+```
+
+Puis on modifie la fonction qui gère la mort de l'ennemis dans le joueur : 
+```gdscript
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body is Enemy:
+		var enemy : Enemy = body as Enemy
+		enemy.die()
+		velocity.y = JUMP_VELOCITY / 2
+```
+
+Ainsi, on se retrouve avec quelque chose de plus cohérent.
+
+Maintenant on aimerais communiquer entre le World et les ennemis. Mais le problème c'est qu'on ne sait pas trop où se trouvent les ennemis dans l'arborescence. Il peut y en avoir beaucoup, il peuvent spawn / dispawn à tout moment, et faut savoir pour chacun le moment où ils meurent.
+
+Pour cela on va utiliser les signaux.
+
+## Signal Bus
+
+Ce design pattern est tirée de cette vidéo : [Events Are The Way To Go(dot)](https://youtu.be/yB3Wv-Lr7pg?si=TgmDa8q_Yq4c5BSe)
+J'en profite pour partager la chaîne officielle de l'organisation qui s'occupe de Godot : [Godot Engine](https://www.youtube.com/@GodotEngineOfficial)
+Tout les ans il y a la GodotCon et pas mal d'intervenant font part de leur utilisation de Godot dans différents contexte.
+
+### Variable Globale
+
+Nous allons créer une variable globale, accessible depuis partout, et nous allons y faire transiter des signaux.
+On va ouvrir les paramètres du projet puis aller dans "Généraux", puis on y ajoute une variable nommée "SignalBus" : 
+
+<img width="629" height="45" alt="image" src="https://github.com/user-attachments/assets/7029bb72-807f-4f62-997a-1f04488ab698" />
+
+On a une petite fenêtre de création de script qui s'affiche, on fait ok, et voilà... On a une variable globale.
+
+Si on lance le jeu et qu'on regarde la branche distante au lieu de l'arborescence de notre scène, on peut remarquer que, en effet, il y a bien un noeud nommé `SignalBus` qui est présent : 
+
+<img width="268" height="150" alt="image" src="https://github.com/user-attachments/assets/e4219974-0de9-4a9d-a28c-689506f3cdac" />
+
+On peut ouvrir le script qui a dû être créé suite à la création de cette variable globale.
+On y ajoute un signal qui prend en paramètre un entier : 
+
+```gdscript
+extends Node
+signal enemy_dead(added_score : int)
+```
+
+Il est possible que vous ayez un warning si vous essayer de lancer la scène car le signal n'est pas utilisé dans le script.
+Pour cela on peut ajoute `@warning` pour dire à Godot que tkt on sait ce qu'on fait.
+
+```gdscript
+extends Node
+@warning_ignore("unused_signal")
+signal enemy_dead(added_score)
+```
+
+Maintenant on a une variable qui est accessible partout. Et à l'intérieur, un signal qui permet de faire transiter des informations.
+On va donc s'en servir pour transférer un score, depuis un ennemi quelconque, vers le World.
+
+---
+
+## Transmettre un signal 
+
+Dans l'ennemi on va donc émettre le signal au moment de sa mort : 
+
+```gdscript
+func die():
+	SignalBus.enemy_dead.emit(score)
+	queue_free()
+```
+
+Et du côté du World, on va réceptionner le signal : 
+
+```gdscript
+func _ready() -> void:
+	SignalBus.enemy_dead.connect(add_score)
+```
+
+Normalement tout devrais fonctionner. Si le score n'augmente pas, vérifier que le score de l'ennemi n'est pas nul, notamment s'il n'a pas de type en plus d'un score par défaut valant 0.
+
+La structure du code utilisée n'est pas optimale, on aurait directement pu gérer la réception du signal depuis l'UI ! C'est à vous de jouer afin ce simplifier tout ça afin qu'on ait pas besoin du script dans le `World`.
