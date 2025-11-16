@@ -54,7 +54,7 @@ Puis vous pouvez supprimer le Node2D.
 
 ---
 
-Bon, maintenant on peut renommer le noeud (en -DeadZone- par exemple) et le sauvegarder dans un dossier.
+Bon, maintenant on peut renommer le noeud (en *DeadZone* par exemple) et le sauvegarder dans un dossier.
 
 Si on regarde plus précisément on se rend compte qu'il y a un warning sur notre noeud.
 
