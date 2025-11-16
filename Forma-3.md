@@ -15,19 +15,19 @@ On veut que quand le joueur tombe dans le vide, il respawn à un endroit, par d�
 Si on prend en main notre joueur et qu'on saute dans le vide, actuellement on voit un premier problème, notre joueur sort de la caméra, c'est dommage :'(.
 
 ## Caméra
-Si on dézoom dans notre scène on peut voir un rectangle bleu-rose, il s'agit de la zone visible par la caméra par défaut qui est statique. Nous on voudrait une caméra qui suit le joueur. On va alors allez dans la scène du joueur, et on y ajoute un noeud `Camera2D`.
+Si on dézoom dans notre scène on peut voir un rectangle bleu-rose, il s'agit de la zone visible par la caméra par défaut. Cette caméra est statique, et on préfèrerait qu'elle suive le joueur. On va alors aller dans la scène du joueur et ajouter un noeud `Camera2D`.
 
 <img width="1163" height="286" alt="image" src="https://github.com/user-attachments/assets/eeed1b8e-2a95-470a-80b0-ea5baa0d9f98" />
 
-Et voilà ! Oui oui, c'est tout. On peut sauvegarder, et si on retourne dans notre scène principale on peut voir un rectangle rose, il s'agit de la caméra. Elle est centrée sur notre joueur.
+Et voilà ! Oui oui, c'est tout. On peut sauvegarder, et si on retourne dans notre scène principale on peut voir un rectangle rose, il s'agit de la caméra, mais maintenant, elle est centrée sur notre joueur.
 
 <img width="675" height="440" alt="image" src="https://github.com/user-attachments/assets/23e61684-874a-4d89-b401-8655556dee27" />
 
-On peut lancer le jeu et on peut bien appersevoir que la caméra suit le joueur.
+On peut lancer le jeu et bien apercevoir que la caméra suit le joueur.
 
 ## Zone de mort
 
-Bon maintenant on peut tomber indéfiniement dans le vide, c'est cool mais bon, nous on veut mourrir !
+Bon maintenant on peut tomber indéfiniment dans le vide, c'est cool mais bon, nous on veut mourir !
 
 Pour cela on va commencer par créer une nouvelle scène.
 Comme noeud racine de cette scène on va mettre une Area2D.
