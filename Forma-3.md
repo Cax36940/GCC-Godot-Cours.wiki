@@ -23,14 +23,14 @@ Et voilà ! Oui oui, c'est tout. On peut sauvegarder, et si on retourne dans not
 
 <img width="675" height="440" alt="image" src="https://github.com/user-attachments/assets/23e61684-874a-4d89-b401-8655556dee27" />
 
-On peut lancer le jeu et bien apercevoir que la caméra suit le joueur.
+On peut lancer le jeu et bien vérifier que la caméra suit le joueur.
 
 ## Zone de mort
 
 Bon maintenant on peut tomber indéfiniment dans le vide, c'est cool mais bon, nous on veut mourir !
 
 Pour cela on va commencer par créer une nouvelle scène.
-Comme noeud racine de cette scène on va mettre une Area2D.
+Le noeud racine de cette scène va être une Area2D.
 
 Pensez à bien cliquer sur Autre Noeud puis à aller chercher une Area2D.
 
@@ -54,7 +54,7 @@ Puis vous pouvez supprimer le Node2D.
 
 ---
 
-Bon, maintenant on peut renommer le noeud en DeadZone par exemple et le sauvegarder dans un dossier.
+Bon, maintenant on peut renommer le noeud (en -DeadZone- par exemple) et le sauvegarder dans un dossier.
 
 Si on regarde plus précisément on se rend compte qu'il y a un warning sur notre noeud.
 
