@@ -5,7 +5,9 @@ Cette fois si on a allez un peu plus loin sur le signaux afin de pouvoir les cen
 
 # Diversifier les sprites 🌈 
 
+<p align="center">
 <img width="491" height="255" alt="image" src="https://github.com/user-attachments/assets/92bca3e3-4038-49be-b411-01b39cd6f7ad" />
+</p>
 
 Nous avons de mignon petit ennemis. Et leur sprite est définit par une unique spritesheet.
 
