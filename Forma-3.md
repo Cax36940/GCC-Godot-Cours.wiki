@@ -60,7 +60,7 @@ Si on regarde attentivement on peut se rendre compte qu'il y a un warning sur no
 
 <img width="584" height="264" alt="image" src="https://github.com/user-attachments/assets/f9e3b971-b5fa-4849-a1f0-213cd3971c3d" />
 
-C'est un warning qu'on commence à connaître. Il manque une _collision shape_.
+C'est un warning qu'on commence à connaître. Il manque une collision shape.
 Puis une fois la CollisionShape2D ajoutée on peut sélectionner un RectangleShape2D pour nous servir de forme.
 
 <img width="492" height="270" alt="image" src="https://github.com/user-attachments/assets/773181eb-11b6-4b19-8e52-058de95de197" />
@@ -69,7 +69,7 @@ Maintenant qu'on a notre scène prête on va pouvoir l'ajouter dans notre scène
 
 <img width="1067" height="498" alt="image" src="https://github.com/user-attachments/assets/dea3a2e3-e124-4da2-bf09-4697720679d4" />
 
-Pour qu'on soit sûr de bien tomber dans la zone, j'ai mis le Scale à (2000, 30). Pensez à décocher la chaîne pour éviter que le x et y restent liés.
+Pour qu'on soit sûr de bien tomber dans la zone, j'ai mis le Scale à (2000, 30) pour qu'elle soit très large. Pensez à décocher la chaîne pour éviter que le x et y restent liés.
 
 <img width="267" height="276" alt="image" src="https://github.com/user-attachments/assets/42596b6a-7b80-44ac-93bb-732442277826" />
 
@@ -84,13 +84,13 @@ Avant nous avions vue les "Body" avec :
 
 <img width="171" height="92" alt="image" src="https://github.com/user-attachments/assets/fe15480d-3487-4cf7-af15-c46f51e5e62c" />
 
-Et tout ces types avaient des collisions "durs" avec les objects, c'est à dire que s'il y a des collisions, il se bloquent ou rebondissent.
+Tout ces types avaient des collisions "dures" avec les objects, c'est à dire que s'il y a des collisions, les objects se bloquent ou rebondissent.
 
-Les Area2D quant à elle, servent à définir des zones dans lesquels on peut pénétrer, et qui permettent de détecter quels objets sont rentrer à l'intérieur.
+Les Area2D quant à elle, servent à définir des zones dans lesquelles on peut pénétrer, et qui permettent de détecter quels objets sont rentrés à l'intérieur.
 Ce type de noeud est très utile, que ça soit pour des collectibles, de l'eau, des checkpoints, et globalement toute zone non solide que l'ont veut définir. Dans notre cas, on veut une zone de mort.
 
 Pour ça on va rajouter un script à notre DeadZone.
-Puis, si on clique sur notre Area2D on retrouve à droite le panneau Inspecteur qui permet de modifier nos paramètres, et nous allons cliquer sur le deuxième panneau noté : Noeud
+Ensuite, si on clique sur notre Area2D, on retrouve à droite le panneau Inspecteur qui permet de modifier nos paramètres, et nous allons cliquer sur le deuxième panneau noté : Noeud
 
 <img width="415" height="440" alt="image" src="https://github.com/user-attachments/assets/0a4113a1-5ed0-4f8f-a62f-6cecda56b1fb" />
 
@@ -111,7 +111,7 @@ func _on_body_entered(body: Node2D) -> void:
 	pass # Replace with function body.
 ```
 
-Cette méthode est appelée "On Body Entered" c'est à dire quand un Body entre dans l'Area2D.
+Cette méthode est appelée "On Body Entered", c'est à dire qu'elle sera appelée quand un Body entre dans l'Area2D. Un Body est ici n'importe quel objet avec une collision shape.
 
 Pour faire un test simple, on peut ajouter un print dans la méthode.
 
