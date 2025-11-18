@@ -90,7 +90,7 @@ Les Area2D quant à elle, servent à définir des zones dans lesquelles on peut 
 Ce type de noeud est très utile, que ça soit pour des collectibles, de l'eau, des checkpoints, et globalement toute zone non solide que l'ont veut définir. Dans notre cas, on veut une zone de mort.
 
 Pour ça on va rajouter un script à notre DeadZone.
-Ensuite, si on clique sur notre Area2D, on retrouve à droite le panneau Inspecteur qui permet de modifier nos paramètres, et nous allons cliquer sur le deuxième panneau noté : Noeud
+Ensuite, si on clique sur notre Area2D, on retrouve à droite le panneau Inspecteur qui permet de modifier nos paramètres, et nous allons cliquer sur le deuxième panneau nommé : Noeud
 
 <img width="415" height="440" alt="image" src="https://github.com/user-attachments/assets/0a4113a1-5ed0-4f8f-a62f-6cecda56b1fb" />
 
@@ -129,23 +129,23 @@ On verra qu'on a bien "Mort" qui vient de s'afficher au moment où on touche not
 
 ### Signal
 
-Ce qu'on viens d'utiliser ici c'est ce qu'on appel un signal.
+Ce qu'on viens d'utiliser ici c'est ce qu'on appelle un signal.
 
 <img width="245" height="70" alt="image" src="https://github.com/user-attachments/assets/9fe9e5d6-995b-45db-bb04-1dcae5fbc998" />
 
-Dans Godot, et même dans pas mal d'application, on a un système de signal et de slot.
+Le système de signal et de slot est retrouvé dans beaucoup d'appplications dont Godot
 
 Ici le signal (le petit logo rouge 
 <img width="22" height="23" alt="image" src="https://github.com/user-attachments/assets/2a846e9e-9518-44f5-b030-1f37fe2047fe" />
-) est body_entered, et est emis à chaque fois qu'un body entre dans la zone.
+) est body_entered, et est émis à chaque fois qu'un body entre dans la zone.
 Et on voit qu'il possède un slot (le petit logo vert
 <img width="26" height="23" alt="image" src="https://github.com/user-attachments/assets/5bdcfa62-f809-46b4-ba1d-2dd7aca48b69" />
-) qui est une méthode qui sera appelée à chaque fois que le signal est emis. On peut avoir plusieurs slot pour un même signal. L'inverse est aussi vrai même si ça à moins d'intérêt.
+) qui est une méthode qui sera appelée à chaque fois que le signal est émis. On peut avoir plusieurs slot pour un même signal. L'inverse est aussi vrai même si ça à moins d'intérêt.
 
 ---
 
 Maintenant on aimerait que notre personnage respawn quand il touche la zone.
-Pour cela va utiliser le paramètre du signal, il correspond ici au body qui viens d'entrer dans la zone.
+Pour cela on va utiliser le paramètre du signal, qui correspond ici au body qui viens d'entrer dans la zone. Dans notre cas, le body sera notre joueur.
 Et le code qu'on voudrait faire est ceci : 
 
 ```gdscript
@@ -157,7 +157,7 @@ Quand le body touche la zone, il meurt. Actuellement cela ne va pas marcher car 
 
 ## Fonction de mort
 
-On ajoute dans un premier temps un variable pour enregistrer la position de spawn du joueur, comme le joueur va bouger sa position ne restera pas constante et on ne pourrait pas s'en servir directement.
+On ajoute dans un premier temps une variable pour enregistrer la position de spawn du joueur, comme le joueur va bouger sa position ne restera pas constante et on ne pourrait pas s'en servir directement.
 
 Dans le Player on se retrouve avec ce code : 
 
@@ -172,8 +172,7 @@ func die():
 	position = spawn_position
 ```
 
-On ajoute une variable spawn_position.
-Puis dans la fonction _ready, qui on se le rappel est appelée une fois au moment ou notre scène rejoint l'arborescence du jeu, on sauvegarde la position du joueur.
+On ajoute une variable spawn_position qui va stocker la position initiale du joueur dans la fonction _ready. Pour rappel, la méthode _ready est appelée une fois au moment ou notre scène rejoint l'arborescence du jeu.
 Enfin on a une méthode die, qui simplement reset notre position.
 
 Maintenant si on relance le jeu et qu'on saute dans le vide, on respawn bien à notre position initiale.
@@ -181,8 +180,8 @@ Maintenant si on relance le jeu et qu'on saute dans le vide, on respawn bien à 
 
 ## Robustesse
 
-Si on laisse notre code comme cela on peut avoir certain problème. En effet dans notre zone de mort on appel la méthode die sur le body qui rentre dans la zone. Mais cela concerne n'importe quel body.
-Par exemple, dans notre scène on a une Balle qui est soumise à la gravité. Si on la place au dessus du vide et qu'on lance le jeu, le jeu crash au bout de 2 secondes. Plus précisément, il crash au moment où la Balle touche la zone de mort. Cela car la Balle ne possède pas la méthode die. Il nous faut donc vérifier qu'il s'agit bien de notre joueur que l'on veut tuer.
+Si on laisse notre code comme cela on pourrait avoir certains problèmes. En effet dans notre zone de mort on appelle la méthode die sur le body qui rentre dans la zone. Mais cela concerne n'importe quel body.
+Par exemple, on a une Balle qui est soumise à la gravité. Si on la place au dessus du vide et qu'on lance le jeu, le jeu crash au bout de 2 secondes. Plus précisément, il crash au moment où la Balle touche la zone de mort. Cela arrive car la Balle ne possède pas la méthode die. Il nous faut donc vérifier qu'il s'agit bien de notre joueur qui rentre dans la zone pour le tuer.
 
 <img width="641" height="547" alt="image" src="https://github.com/user-attachments/assets/a9ee35d5-3610-4b2d-af39-f843004854db" />
 
@@ -197,13 +196,13 @@ class_name Player
 <img width="301" height="143" alt="image" src="https://github.com/user-attachments/assets/d146dad4-ca52-47f0-a417-ec4dd7179c35" />
 
 Cela indique que notre objet est de la classe Player.
-Pour ceux qui ont fait un peu de programmation orientée object. C'est exactement comme cela que l'on fait pour déclarer une classe.
+Pour ceux qui ont fait un peu de programmation orientée objet. C'est exactement comme cela que l'on fait pour déclarer une classe.
 Pour avoir une classe qui hérite de la classe Player, il suffit d'ajouter : 
 ```gdscript
 extends Player
 ```
-en haut de son script, et elle aura accès à toutes les membres de Player.
-On remarquera que notre Player hérite déja de CharacterBody2D, ce qui lui permet d'accéder à tous les membres de CharacterBody2D (position, is_on_floor, move_and_slide)
+en haut de son script, et elle aura accès à tous les membres de Player.
+On remarquera que notre Player hérite déjà de CharacterBody2D, ce qui lui permet d'accéder à tous les membres de CharacterBody2D (position, is_on_floor, move_and_slide, ...)
 
 Enfin, dans le script de la DeadZone, on ajoute une condition : 
 
@@ -214,7 +213,7 @@ func _on_body_entered(body: Node2D) -> void:
 
 ```
 
-On regarde si le body EST un Player, donc est-ce qu'il hérite de Player, puis, si c'est le cas, on appelle die.
+On regarde si le body EST un Player, donc est-ce qu'il hérite de Player, puis, si c'est le cas, on appelle la méthode die.
 On peut alors relancer le jeu.
 Il ne crash plus quand la balle tombe, et le joueur retourne bien à sa position initiale, quand il tombe dans le vide.
 
@@ -234,11 +233,11 @@ func _on_body_entered(body: Node2D) -> void:
 		player.die()
 ```
 
-On viens ici de cast Body sous le type Player. Ainsi, en tapant `player`suivi d'un point. On obtient une complétion automatique pour `die()`.
+On viens ici de cast Body sous le type Player. Ainsi, en tapant `player` suivi d'un point. On obtient une complétion automatique pour `die()`.
 
 <img width="412" height="197" alt="image" src="https://github.com/user-attachments/assets/8bf5b145-e18c-4734-a3b3-1641d94a4cfe" />
 
-# Ennemie
+# Ennemi
 
 Nous allons maintenant créer un ennemi assez simple sur lequel on peut sauter comme dans Mario.
 
@@ -257,12 +256,12 @@ On se retrouve alors avec ceci:
 
 ### Animation
 On va ajouter une animation sur notre ennemi.
-Cliquez sur le sprite, puis on va mettre le HFrame à 7.
-Il faut recentrer l'ennemi. Essayez de positionner le sprite de sorte que le bas de l'ennemi soit en (0, 0) comme haut dessus.
+On clique sur le sprite, puis on met le HFrame à 7. Cela signifie que notre sprite est composé de 7 sous images agencés horizontalement.
+On recentre ensuite l'ennemi. Essayez de positionner le sprite de sorte que le bas de l'ennemi soit en (0, 0) comme haut dessus.
 
 <img width="275" height="254" alt="image" src="https://github.com/user-attachments/assets/7da8b7b3-0ab2-45c9-b546-76121890e286" />
 
-Puis on va créer une animation d'Idle pour notre ennemi.
+On va maintenant créer une animation d'Idle pour notre ennemi.
 L'animation tourne en boucle, elle a une durée de 0.7 seconde. On tourne l'animation à 10 FPS, ce qui signifie qu'on met 0.1 seconde entre chaque frame.
 
 <img width="677" height="120" alt="image" src="https://github.com/user-attachments/assets/21095718-547a-439f-9627-86a5108e514d" />
@@ -449,27 +448,27 @@ Et voilà on a fini la forma !
 
 ### Bonus
 
-En vrai je l'ajoute ici car on l'a vu dans la scéance et c'est important.
+En vrai je l'ajoute ici car on l'a vu dans la séance et c'est important.
 Il y a un outil très pratique pour débugger les jeux.
 
 <img width="285" height="177" alt="image" src="https://github.com/user-attachments/assets/3fef9db9-5c8c-4375-b3b0-3fd17500a9be" />
 <img width="279" height="209" alt="image" src="https://github.com/user-attachments/assets/2daaa0bb-386b-40d9-b46a-5ab36f6a269c" />
 
-Quand on lance le jeu, on peu voir au dessus de l'arborescence de la scène que il y a deux onglets "Distant" et "Local" qui apparaissent.
+Quand on lance le jeu, on peut voir au dessus de l'arborescence de la scène qu'il y a deux onglets "Distant" et "Local" qui apparaissent.
 
 L'onglet "Local" correspond à la scène sur laquelle on est en train de travailler.
-Mais l'onglet "Distant" quant à lui possède l'arborescence entière de notre jeu en directe.
+Mais l'onglet "Distant" quant à lui possède l'arborescence entière de notre jeu en direct.
 
 <img width="282" height="521" alt="image" src="https://github.com/user-attachments/assets/2e7610c8-9497-4c96-90ed-9ee9fcc3b5e3" />
 
-Déjà on peut voir que même si dans notre scène initialement le Spawner est vide, en jeu on retrouve tout les ennemis dedans.
-C'est parsqu'on a utiliser "add_child" ce qui ajoute réellement l'instance de l'enemy comme enfant du Spawner.
+Déjà on peut voir que même si dans notre scène locale le Spawner est vide, en jeu on retrouve tous les ennemis dedans.
+C'est parsqu'on a utilisé "add_child" qui ajoute l'instance de l'enemmi comme enfant du Spawner.
 
-Dans cet onglet on peut aussi s'amuser un peu. Par exemple on peut modifier en directe les paramètres des noeuds.
+Dans cet onglet on peut aussi s'amuser un peu. Par exemple on peut modifier en direct les paramètres des noeuds.
 En cliquant sur le spawner on peut changer sa position dans le panneaux à droite.
-à noté que les modifications que l'on fait là ne sont valable que dans le jeu et laisse notre scène Locale inchangée dans l'éditeur.
+à noté que les modifications que l'on fait là ne sont valables que dans le jeu et laisse notre scène Locale inchangée dans l'éditeur.
 
-Par défaut le jeu s'ouvre dans une fenêtre à part. Cela peut être relou car quand on clique dans l'éditeur pour changer une valeur ça met le jeu en arrière plan.
+Par défaut le jeu s'ouvre dans une fenêtre à part. Cela peut être embêtant car quand on clique dans l'éditeur pour changer une valeur ça met le jeu en arrière plan.
 Pour cela on va dans l'onglet Game en haut : 
 
 <img width="921" height="162" alt="image" src="https://github.com/user-attachments/assets/71016563-1d44-488e-ada3-464ab02f4e17" />
@@ -478,17 +477,15 @@ Puis on va sur les trois point et on coche le fait d'avoir le jeu dans notre fen
 
 <img width="378" height="129" alt="image" src="https://github.com/user-attachments/assets/4890bd49-137d-476c-8f1e-74ac702261c8" />
 
-jsp pourquoi mais là ça marche pas sur mon PC fix mais sinon sur mon pc portable ça marchait ;(
+jsp pourquoi mais là ça marche pas sur mon PC fixe mais sinon sur mon pc portable ça marchait ;(
 
-Un usage utile est pour changer des variables par exemple.
-Dans le joueur on a la vitesse de saut par exemple.
-On ne peut pas la modifier dans le menu car elle est définie comme constante.
-Mais si on la définie comme variable on peut venir modifier la hauteur de saut pendant le jeu.
+Un usage utile est pour changer des variables : dans le joueur on a la vitesse de saut par exemple.
+On ne peut pas la modifier dans le menu car elle est définie comme constante, mais si on la définie comme variable on peut venir modifier la hauteur de saut pendant le jeu.
 ```gdscript
 var JUMP_VELOCITY = -400.0
 ```
 
 <img width="284" height="463" alt="image" src="https://github.com/user-attachments/assets/1d037153-2a4c-45b5-8d97-1336954d0ef7" />
 
-C'est super pratique, ça évite d'aller dans le code, de modifier une variable, de lancer le jeu, puis de se rendre compte que la variable est trop faible, et de recommencer. On peut désormais changer ça facilement.
+C'est super pratique, ça évite d'aller dans le code, de modifier une variable, de lancer le jeu, puis de se rendre compte que la variable est trop faible, et de recommencer. On peut désormais changer ça facilement. N'hésitez pas à abuser de cette fonctionnalités pour régler les différentes valeurs numériques de vos jeux ! (vitesse du personnage, hauteur de saut, dégâts infligés ou subis, ...)
 
