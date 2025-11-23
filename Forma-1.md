@@ -274,7 +274,7 @@ Pour faire une balle on va avoir besoin d'un body mais cette fois-ci il s'agit d
 Puis on ajoute un sprite et un collision comme précédemment, ce sont des actions que vous aller sûrement faire souvent donc faut s'habituer.
 Au final on a la même structure que pour la platforme, mais avec un RigidBody comme type de noeud.
 
-<img width="266" height="92" alt="image" src="https://github.com/user-attachments/assets/8d15e85b-c1ee-4cc4-a3ad-194cccc3e105" />
+<img width="593" height="235" alt="image" src="https://github.com/user-attachments/assets/67ea7c2c-019f-49e8-b345-2569c99ba3fd" />
 
 Au lieu de mettre une collision rectangulaire pour la collision, j'ai mis une CircleShape2D.
 C'est pratique parce que les balles c'est rond et ça roule, alors que les rectangles, bah ça roule pas.
@@ -298,7 +298,11 @@ On peut ensuite placer notre personnage au dessus d'une platforme, et si on lanc
 On remarquera que le joueur n'est pas soumis à la gravité.
 Tout ne se fait pas non plus automatiquement, si on veut pouvoir déplacer le joueur on va devoir écrire du code.
 
-### 
+### Script
+
+
+---
++ intérêt des scènes
 
 
 
