@@ -104,3 +104,201 @@ Ainsi on peut mieux tester le fait que, si on modifie un parent, les enfants son
 
 <img width="754" height="513" alt="image" src="https://github.com/user-attachments/assets/d56ff2ba-8f39-457b-90a9-132add62ac51" />
 
+# World
+
+Jouer avec le logo Godot c'est sympa mais c'était juste pour voir un peu les bases. Maintenant il est temps de créer un monde.
+On va d'abord créer une nouvelle scène 2d.
+
+On peut fermer la scène en cours en cliquant sur la croix, on ne va pas l'enregistrer. 
+Puis en cliquant sur le plus on peut ouvrir une nouvelle scène vide : 
+
+<img width="449" height="165" alt="image" src="https://github.com/user-attachments/assets/d544b30f-90c8-4e4e-8cc9-9d4eddf41c5d" />
+
+Y'a potentiellement pas besoin d'ouvrir une nouvelle scène vide car c'est celle par défaut.
+Puis on va cliquer sur "Scène 2D" à gauche.
+
+<img width="293" height="307" alt="image" src="https://github.com/user-attachments/assets/f31f2b8f-8f6f-405b-bcb1-4af76666f361" />
+
+Cela créer une arborescence avec comme noeud racine un `Node2D`.
+On peut renommer le noeud racine en "World" en double cliquant dessus.
+Puis on sauvegarde ce qu'on a actuellement avec Ctrl+S.
+Et on va directement enregistrer en laissant l'emplacement par défaut.
+
+Enfin, on va cliquer sur le bouton Play en haut à droite, puis cliquer sur "Choisir l'actuelle".
+
+<img width="278" height="118" alt="image" src="https://github.com/user-attachments/assets/a5c79784-f6cd-4356-a164-4cad4a755444" />
+
+<img width="524" height="140" alt="image" src="https://github.com/user-attachments/assets/ce535b49-a081-4fc2-b202-e236ce9725bb" />
+
+On a alors une nouvelle fenêtre qui s'ouvre, c'est notre jeu !
+Bon, actuellement c'est juste un fond gris pas ouf.
+Mais on peut glisser un logo Godot dans notre scène.
+
+<img width="450" height="259" alt="image" src="https://github.com/user-attachments/assets/ce9dc259-aa6f-4fb8-ac6a-c7128952fff9" />
+
+<img width="450" height="270" alt="image" src="https://github.com/user-attachments/assets/fdbbf3fa-4637-4c44-8616-2434acdb2080" />
+
+On se rend alors compte que ce qu'on voit dans notre jeu est ce qui est présent dans le rectangle bleu dans la scène.
+
+Maintenant on va ajouter des noeuds dans notre scène pour voir ce qu'il est possible de faire assez simplement.
+
+## Platforme
+
+On va commencer par créer une platforme.
+Pour commencer on va sélectionner le noeud racine "World", puis on clique sur le bouton plus + : 
+
+<img width="272" height="143" alt="image" src="https://github.com/user-attachments/assets/a44f7692-b0e8-4fdf-8e11-3179165b2970" />
+
+On arrive alors sur la fenêtre qui contient tous les noeuds existant dans Godot.
+On va chercher le noeud "StaticBody2D".
+
+<img width="431" height="377" alt="image" src="https://github.com/user-attachments/assets/6064d4b6-6c9c-40b8-8fad-195355dadd29" />
+
+On a alors un noeud StaticBody2D qui se créer dans notre arborescence. Néanmoins, il y a un warning : 
+
+<img width="500" height="111" alt="image" src="https://github.com/user-attachments/assets/7a991221-fffd-4bee-8c87-7eebae81d3c4" />
+
+On nous demande d'ajouter une CollisionShape2D en tant qu'enfant de notre body.
+C'est ce que nous allons faire. On sélectionne notre noeud StaticBody2D, puis on clique sur le bouton + , enfin on cherche "CollisionShape2D" parmis les noeuds Godot.
+
+<img width="280" height="161" alt="image" src="https://github.com/user-attachments/assets/5e709c60-1399-49a8-9cf0-a03be116674b" />
+
+On se retrouve alors avec une CollisionShape2D qui est ajouté à notre StaticBody2D.
+
+Mais on a encore un warning ! Cette fois si on nous demande de créer une forme pour notre collision.
+Pour cela on va dans l'inspecteur à droite dans Shape.
+
+<img width="280" height="404" alt="image" src="https://github.com/user-attachments/assets/bea08944-4bf6-4918-a003-c9289bc8fd66" />
+
+On clique sur `<vide>` qui correspond au paramètre Shape.
+Puis on sélectionne RectangleShape2D : 
+
+<img width="474" height="395" alt="image" src="https://github.com/user-attachments/assets/2a702df7-0262-44d6-a8b8-53aaf88b40c6" />
+
+C'est bon ! On a plus de warning !
+Bon par contre qu'est ce qu'on vient de faire au juste ?
+
+Le noeud StaticBody2D est le type de noeud à utiliser pour tout ce qui va concerner les objets qui nécessitent des collisions solides mais qui ne sont pas affecté pas la physique, et qui n'ont pas besoin de gérer de collisions lié à leur propre mouvement un mouvement.
+Donc on va utiliser ça pour des platformes et des platformes mouvantes principalement.
+
+Néanmoins par défaut les body n'ont pas de collision qui leur sont associées, c'est pour cela qu'il faut que l'on ajoute un noeud qui gère la zone de collision. La collision totale de notre body va correspondre à l'ensemble des zones définies par ses enfants directes.
+
+<img width="445" height="339" alt="image" src="https://github.com/user-attachments/assets/239ca7dc-537c-4f91-b322-e2fd6aa0f3ae" />
+
+Voilà notre plateforme. Néanmoins on va avoir un problème. Les collisions ne sont pas visible quand le jeu est lancé. Elles ne sont visibles que dans l'éditeur. Il faut donc ajouter un sprite à notre plateforme.
+ça tombe bien on en a un directement dans notre scène, le logo Godot.
+
+<img width="254" height="125" alt="image" src="https://github.com/user-attachments/assets/ac763f45-30c6-43ad-98b8-19d696014000" />
+
+<img width="261" height="131" alt="image" src="https://github.com/user-attachments/assets/06232aa4-c97a-4dd7-abb7-b7268866d039" />
+
+Il suffit juste de le reparenter en cliquant sur "Icon" et en le glissant dans son parent le StaticBody2D.
+
+Mais là on va encore avoir un problème : 
+
+<img width="666" height="516" alt="image" src="https://github.com/user-attachments/assets/82becdfe-55fc-447c-8867-f68f35a3339c" />
+
+Le sprite et la collision ne coïncident pas vraiment. Cela signifie que dans le jeu il va y avoir un petit carré un visible sur lequel on va avoir des collision, et un sprite de platforme à travers lequel on va passer.
+On va donc ajuster la taille du sprite et de la collision.
+
+<img width="507" height="456" alt="image" src="https://github.com/user-attachments/assets/78b55965-c885-4aab-989a-ad272c511d99" />
+
+Voilà, là ça devrait mieux marcher par la suite.
+
+Par contre quand on lance le jeu on voit pas trop la platforme.
+En fait on la voit en tout petit en haut à gauche.
+
+<img width="205" height="110" alt="image" src="https://github.com/user-attachments/assets/4df6a564-873d-42b5-95c2-4db6fe495c67" />
+
+Si on dézoom on se rend bien compte que ça correspond à la position par rapport au rectangle bleu.
+
+<img width="842" height="496" alt="image" src="https://github.com/user-attachments/assets/3c5f3308-488e-4b1b-8ec3-b6f0fde3c6c1" />
+
+Si on déplace la platforme et qu'on la resize un peu on peu mieux la voir.
+
+<img width="353" height="241" alt="image" src="https://github.com/user-attachments/assets/ea888512-d3e6-4e23-85c3-551603358fb7" />
+
+<img width="366" height="303" alt="image" src="https://github.com/user-attachments/assets/e3ea9047-1457-4b74-894e-8233b977a98b" />
+
+Avant d'aller plus loin, petit point pour vérifier qu'on a la même chose : 
+
+L'arborescence est la suivante : 
+
+<img width="263" height="127" alt="image" src="https://github.com/user-attachments/assets/0cb36848-b3fc-4130-962e-61b16c4d6ac9" />
+
+J'ai renommé les noeuds pour pouvoir mieux me repérer.
+Si jamais vous ne voyez pas la collision bleue cela peut être dû à l'ordre des enfants du noeud Platform.
+
+<img width="253" height="94" alt="image" src="https://github.com/user-attachments/assets/971bcc3a-90d3-4070-8a4a-3177c51f421f" />
+<img width="135" height="104" alt="image" src="https://github.com/user-attachments/assets/8b2a998a-50dd-42d9-a6dd-39357e14656f" />
+
+<img width="262" height="98" alt="image" src="https://github.com/user-attachments/assets/cd4f8397-a47b-4e7e-b446-3ed9e25afd44" />
+<img width="167" height="127" alt="image" src="https://github.com/user-attachments/assets/95cfda98-19d7-4e92-b819-cbc411189db7" />
+
+Par défaut les noeuds sont déssiné dans leur ordre d'apparition dans l'arborescence. Donc si on a la collision avant le sprite, on dessine la collision, puis on dessine le sprite par dessus. On préfèrerait l'inverse pour mieux voir la collision, surtout qu'elle est transparente.
+
+<img width="275" height="608" alt="image" src="https://github.com/user-attachments/assets/837a9e23-c27a-4028-92d2-ac1a9bfdda52" />
+<img width="269" height="511" alt="image" src="https://github.com/user-attachments/assets/3f7a8029-d0ca-427d-8a1d-ce74502687fd" />
+<img width="276" height="535" alt="image" src="https://github.com/user-attachments/assets/28aca1b6-dff0-4c22-8580-aa047fe25e96" />
+
+Voici les paramètres des différents noeuds de la platforme.
+On remarque que la position du sprite et de la collision est (0, 0) alors que pourtant il ne sont pas à l'origine dans le World. Cela est dû au fait que la position des enfants est une position relative à celle du parent direct.
+Donc ici la position est égale à celle du parent. C'est ce qu'on veut la plupart du temps. Si ce n'est pas le cas vous avez peut être le sprite et la collision à une certaine position mais la platforme en (0, 0). Cela peut arriver car il est pas vraiment simple de déplacer le noeud platforme directement car il a une taille nulle et comme on a le sprite devant ça peut être compliqué de le sélectionné.
+
+<img width="596" height="376" alt="image" src="https://github.com/user-attachments/assets/304eca40-1a38-4cbb-9f2d-1b55470962a2" />
+
+Le plus simple est de sélectionner la platforme dans l'arborescence, puis d'utiliser l'outil de déplacement <img width="29" height="36" alt="image" src="https://github.com/user-attachments/assets/7cd96930-c849-4a0e-8cf1-80052f5e9395" />.
+
+Aussi, si vous avez du mal à reset la position du sprite et de la collision à (0, 0), vous pouvez cliquer sur la flèche en cercle à côté du paramètre dans l'inspecteur :  
+
+<img width="248" height="72" alt="image" src="https://github.com/user-attachments/assets/12047d43-0cc0-495a-aef4-fc82fb92d633" />
+
+Cela reset le paramètre à se valeur par défaut ce qui est très pratique.
+
+On peut maintenant dupliquer la platforme et la placer un peut partout.
+Notez qu'il faut faire attention un peu, si on sélectionne simplement le noeud Platform et qu'on fait Ctrl+C -> Ctrl+V on se retrouve avec une autre platforme mais qui est enfant de la première : 
+
+<img width="656" height="285" alt="image" src="https://github.com/user-attachments/assets/26a59340-9530-4ffa-9744-6f8acf019a76" />
+
+Si on vaut coller il faut donc sélectionner le noeud racine World pour que la platforme soit corresctement parentée.
+Le plus simple pour Dupliquer un noeud et tout ses enfants est, soit de clic-droit dessus puis cliquer sur Dupliquer, ou sinon il y a le raccourcie Ctrl+D.
+
+<img width="620" height="258" alt="image" src="https://github.com/user-attachments/assets/a94fecc1-733d-4a10-aa30-b16c8a6a3e30" />
+
+## Balle
+
+Ok c'est cool tout ça on a des platformes mais y'a pas grand chose qui se passe quand on clique sur Play.
+Donc on va rajouter une balle.
+
+Pour faire une balle on va avoir besoin d'un body mais cette fois-ci il s'agit d'un "RigidBody2D".
+Puis on ajoute un sprite et un collision comme précédemment, ce sont des actions que vous aller sûrement faire souvent donc faut s'habituer.
+Au final on a la même structure que pour la platforme, mais avec un RigidBody comme type de noeud.
+
+<img width="266" height="92" alt="image" src="https://github.com/user-attachments/assets/8d15e85b-c1ee-4cc4-a3ad-194cccc3e105" />
+
+Au lieu de mettre une collision rectangulaire pour la collision, j'ai mis une CircleShape2D.
+C'est pratique parce que les balles c'est rond et ça roule, alors que les rectangles, bah ça roule pas.
+Par contre le sprite est rectangulaire lui. Mais bon ça va le faire quand même.
+
+On peut alors placer la balle au dessus de nos platformes, et quand on lance Play, c'est magique la balle tombe toute seule, elle roule, et elle collide avec les platformes. Et tout ça sans la moindre ligne de code !
+
+Comme vous l'aurez compris les noeuds de type RigidBody2D servent à tout les objets soumis à la physique et aux forces.
+De plus il y a une force de gravité par défaut dans Godot.
+
+## Player
+
+Maintenant on a des trucs qui bouge, c'est cool mais on peut pas vraiment interagir avec.
+On va donc créer notre personnage. Pour cela il va nous falloir un CharacterBody2D.
+Il va aussi nous falloir, comme vous l'aurez devinez, un sprite et une collision.
+
+<img width="531" height="258" alt="image" src="https://github.com/user-attachments/assets/3b8fdeec-e6c6-4144-b552-5d00893bde84" />
+
+Ici j'ai repris un collision rectangulaire pour le joueur, certains prendraient une capsule, mais vous pouvez faire comme vous le sentez.
+On peut ensuite placer notre personnage au dessus d'une platforme, et si on lance le jeu... On a pas vraiment la possibilité de bouger le joueur.
+On remarquera que le joueur n'est pas soumis à la gravité.
+Tout ne se fait pas non plus automatiquement, si on veut pouvoir déplacer le joueur on va devoir écrire du code.
+
+### 
+
+
+
