@@ -300,6 +300,68 @@ Tout ne se fait pas non plus automatiquement, si on veut pouvoir déplacer le jo
 
 ### Script
 
+On va commencer par attacher un script au noeud Player, pour cela on clique sur le _parchemin avec un plus vert_ qu'il y a en haut à droite de l'arborescence -> <img width="31" height="33" alt="image" src="https://github.com/user-attachments/assets/d5d8c9fd-cba4-4a31-833b-f3c427be666e" />
+Puis on clique sur Créer.
+
+On arrive sur une éditeur de code intégré à Godot avec ce code : 
+
+```gdscript
+extends CharacterBody2D
+```
+
+Cette indication en entête de script indique que le noeud sur lequel on est attaché est censé hérité de CharacterBody2D. Cela permet entre autre d'avoir de la complétion automatique pour les fonctions propres à la classe CharacterBody2D.
+
+Dans les fichiers de script nous allons utiliser le langage de programamtion GodotScript qui est un langage propre à Godot. Mais ne vous en faites pas. La syntaxe est très proche du Python, les variables peuvent ne pas être typées, même si on peut quand même y ajouter des types, et on va le faire la pluspars du temps d'ailleur.
+
+Bref. Nous allons commencer par un simple Hello World.
+
+Dans la suite du fichier vous pouvez écrire : 
+```gdscript
+func _ready() -> void:
+	print("Hello World")
+```
+
+Normalement, si vous lancer le jeu, vous devriez avoir "Hello World" qui s'affiche dans la console.
+
+<img width="201" height="176" alt="image" src="https://github.com/user-attachments/assets/229e88e5-317c-4858-905e-b48eb3ef7f7f" />
+
+En ce qui concerne la syntaxe. On indente avec des espaces / tabs sinon ça marche pas, comme du Python, le langage est interprété et non compilé, comme du Python, donc s'il doit y avoir une erreur ça sera souvent au dernier moment que ça crash.
+Et je pense que vous aurez compris que la fonction `print` se comporte... comme en Python.
+
+Néanmoins, il y a quelques différences. On déclare une fonction avec le mot clé `func` et non `def`.
+Aussi, il y a quelques fonctions de bases en GDScript et si on les définis, elles ont un comportement particulier.
+Ici, nous avons la fonction `_ready`. Ce qui est défini dans cette fonction sera appelé une seule fois, la première fois que le noeud sur lequel est attaché le script est ajouté à l'arborescence de la scène. Dans notre cas le noeud est ajouté au moment où on lance le jeu et où la scène charge.
+
+De plus on a ` -> void`, c'est le type de retour de la fonction, et comme tout les types c'est totalement facultatif et on pourrait l'enlever. Mais ça reste quand même conseillé de bien tout typer surtout quand le code commence à devenir complexe.
+
+Finalement, comme on a pu le voir le print est déclanché une seule fois.
+En dessous on peut ajouter une autre fonction de base :
+
+```gdscript
+extends CharacterBody2D
+
+func _ready() -> void:
+	print("Hello World")
+
+func _process(delta: float) -> void:
+	print("Goodbye World")
+```
+
+La fonction `_process` est quant à elle appelée à chaque frame. Si votre écran est en 60 FPS la fonction est appelée 60 fois par seconde, et s'il est à 120 FPS, alors elle sera appelée 120 fois par seconde.
+Si on lance le jeu on peu voir dans la console : 
+
+<img width="124" height="164" alt="image" src="https://github.com/user-attachments/assets/0b1df7dd-17bc-451a-a2f6-dfb26ea47685" />
+<img width="101" height="231" alt="image" src="https://github.com/user-attachments/assets/6ea79f76-467c-4ef7-8a3b-28a7054341ba" />
+
+ça défile vite !
+
+Les deux fonctions `_ready` et `_process` vont être les principales utilisée. Néanmoins il y a plein d'autre fonction par défaut qui sont appelée à certains moment, et elle commencent toutes par un underscore.
+
+On peut voir ça avec la complétion automatique : 
+
+<img width="492" height="225" alt="image" src="https://github.com/user-attachments/assets/06ecb910-79f0-4e9b-8723-6871b47681cd" />
+
+
 
 ---
 + intérêt des scènes
