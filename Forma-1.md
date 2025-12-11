@@ -362,8 +362,193 @@ On peut voir ça avec la complétion automatique :
 <img width="492" height="225" alt="image" src="https://github.com/user-attachments/assets/06ecb910-79f0-4e9b-8723-6871b47681cd" />
 
 
+### Input
+
+On aimerais pouvoir faire se déplacer le joueur quand on appuis sur les touches du clavier.
+Avant d'écrire du code nous allons devoir lier des inputs à des actions.
+
+<img width="560" height="362" alt="image" src="https://github.com/user-attachments/assets/c3377f39-2daf-48b7-aedf-b6463e7aa79d" />
+
+On va allez dans les paramètres du projet.
+Puis dans l'onglet contrôle : 
+
+<img width="296" height="150" alt="image" src="https://github.com/user-attachments/assets/8ec5723b-9eb5-484e-bc15-19aff9de85b9" />
+
+Ici on va lier des inputs à des chaînes de caractères pour pouvoir simplement les récupérer dans le code.
+
+On écrit donc un premier nom, ici "left" dans le champ "Ajouter une Action" puis on clique sur Ajouter.
+Cela ajoute une ligne. On va cliquer sur le + sur la droite de cette ligne : 
+
+<img width="340" height="123" alt="image" src="https://github.com/user-attachments/assets/caf637ff-10f9-4863-b306-c65dd0752e61" />
+
+On a alors une fenêtre pour choisir un input à lier à la chaîne "left" : 
+
+<img width="801" height="501" alt="image" src="https://github.com/user-attachments/assets/ccb3feff-167c-46d2-885b-3cf6fba7acd0" />
+
+Le plus simple est d'avoir le focus sur le champ "Ecoute des entrées en cours" et de cliquer sur la touche que l'on souhaite.
+
+<img width="795" height="599" alt="image" src="https://github.com/user-attachments/assets/f1ca7228-9986-447a-a0b7-b55da88c683a" />
+
+Puis on clique sur "Ok" et la touche est ajoutée.
+
+<img width="189" height="103" alt="image" src="https://github.com/user-attachments/assets/479e4196-1851-4bfb-97e7-37565560aafc" />
+
+On fait cela pour les quatres directions : 
+
+<img width="206" height="302" alt="image" src="https://github.com/user-attachments/assets/ed19401f-5311-41ea-8093-a8b88441300e" />
+
+Plusieur input peuvent être lié à la même chaîne de caractère.
+Donc on peut aussi ajouter ZQSD pour que tous les joueurs aients des touches par défaut qui leur convient : 
+
+<img width="246" height="434" alt="image" src="https://github.com/user-attachments/assets/d104d478-2e51-4b91-900e-899f55dd1049" />
+
+On peut finalement ajouter une action pour que le joueur puisse sauter : 
+
+<img width="188" height="70" alt="image" src="https://github.com/user-attachments/assets/35ab4aad-22d1-4b53-bb3e-307ce9ac47cf" />
+
+Revenons maintenant au code !
+
+### Déplacer le joueur
+
+On va commencer par simplement voir qu'il y a quelques membres prédéfinit dans la classe CharacterBody2D pour nous aider.
+Nous allons nous intéressé tout d'abord à la variable `velocity` et à la méthode `move_and_slide()`.
+
+`velocity` est un vecteur 2D correspondant à la vitesse du joueur.
+Et la méthode `move_and_slide()` s'occupe de déplacer le joueur en fonction de sa vitesse et s'occupe de gérer tout ce qui est gestion de collision en faisant en sorte que notre joueur _glisse_ sur ce avec quoi il collide.
+Un méthode similaire est `move_and_collide()` qui va plutôt considérer des collisions qui _rebondissent_.
+
+```gdscript
+func _process(delta: float) -> void:
+	velocity.x = 100
+	move_and_slide()
+```
+
+Si on lance le jeu on voit que le joueur se déplace à vitesse constante vers la droite.
+Néanmoins certain pour certain d'entre vous le joueur se déplace plus vite que pour d'autres.
+Comme indiqué plus haut, la fonction `_process `est appelée en fonction du nombre de FPS de votre écran.
+Pour une personne avec un écran à 60 FPS, le `_process` est appelé 60 fois par seconde donc le joueur va avancer de `60 * 100 = 6000` unités par seconde.
+Pour du 120 FPS, le joueur va se déplacer plus vite, soit à 12000 unité par seconde.
+Pour nous aider à réguler cette vitesse nous avons la paramètre `delta`. Cela correspond au temps écoulé depuis la dernière frame. Donc corespond à environ 1/FPS. Cela permet d'ajuster les vitesses en fonction des moniteurs de chaque joueur pour qu'ils aient tous la même vitesse.
+
+```gdscript
+func _process(delta: float) -> void:
+	velocity.x = 100 * delta * 60
+	move_and_slide()
+```
+
+Comme `delta` est petit j'ai réajusté la vitesse sinon le joueur avance lentement.
+
+On a vu le déplacement basique, maintenant on va lier le déplacement du joueur au touche que l'on presse.
+
+```gdscript
+func _process(delta: float) -> void:
+	if Input.is_action_pressed("left") :
+		velocity.x = -100 * delta * 60
+	elif Input.is_action_pressed("right"):
+		velocity.x = 100 * delta * 60
+	else :
+		velocity.x = 0
+	move_and_slide()
+```
+
+Ici on a ajouter des conditions. Le système de condition est comme en Python. On a les classiques `if`, `elif` et `else`.
+Ici en fonction de l'action qui est pressée, on assigne la vitesse souhaitée. Si on ne touche à rien, la vitesse est nulle.
+Avec le système d'input de Godot, dans le code on fait référence aux nom des actions que l'on a définit plus tôt.
+Cela permet de facilement changer les contrôles, et permet même à l'utilisateur de paramétrer lui-même ses contrôles comme on a dans certains jeux.
+
+Par contre le fait d'avoir des valeurs magiques dans le code en plusieurs fois c'est jamais bon signe.
+On va donc ajouter une variable `speed`.
+
+```gdscript
+var speed : float = 6000
+
+func _process(delta: float) -> void:
+	if Input.is_action_pressed("left") :
+		velocity.x = -speed * delta
+	elif Input.is_action_pressed("right"):
+		velocity.x = speed * delta
+	else :
+		velocity.x = 0
+	move_and_slide()
+```
+
+Pour déclarer une variable en godot on utilise le mot clé `var`, suivi du nom de la variable.
+On est pas obligé de typer la variable, mais ça coûte rien de le faire et c'est pratique.
+Et on peut définir une valeur par défaut.
+Maintenant si on veut modifier la vitesse on peut directement changer la variable `speed` plutôt que de cherche un peu partout dans le code.
+
+Une dernière amélioration.
+En utilisant les fonctions de Godot on peut simplifier le code.
+
+```gdscript
+var speed : float = 6000
+
+func _process(delta: float) -> void:
+	var dir = Input.get_axis("left", "right")
+	velocity.x = dir * speed * delta
+	move_and_slide()
+```
+
+On utilise ici la fonction `get_axis` présente dans `Input`.
+Elle retourne -1 si la première action est appuyée, 1 si c'est la deuxième, et 0 si aucune ou les deux actions sont maintenues.
+On a ainsi le même fonctionnement en plus court.
+
+Si on lance le jeu on peut maintenant déplacer le joueur avec les touches gauche et droite.
+
+Néanmoins notre personnage n'est pas affecté par la gravité comme les objects physiques. Nous allons devoir l'appliquer nous-même.
+La gravité n'est pas sencée changer dans notre jeu donc nous allons la déclarer constante avec le mot clé `const`.
+
+```gdscript
+var speed : float = 6000
+const GRAVITY : float = 9.81
+
+func _process(delta: float) -> void:
+	var dir : float = Input.get_axis("left", "right")
+	velocity.x = dir * speed * delta
+	
+	velocity.y += GRAVITY
+	
+	move_and_slide()
+```
+
+Et nous allons ajouter notre gravité à la vitesse de notre joueur à chaque frame.
+Si on lance le jeu on a bien le joueur qui se trouve affecté par la gravité.
+On notera qu'on a bien une gravité positive qui pointe vers le bas car l'axe des Y positif pointe vers le bas.
+
+Enfin, on aimerait s'extirper de la gravité et permettre à notre joueur de suater.
+Pour cela, nous allons ajouter deux conditions.
+Pour que l'on puisse sauter. Il faut que le joueur soit sur le sol ET qu'il appuis sur la touche de saut.
+On a des fonctions déjà présentes pour cela.
+
+```gdscript
+func _process(delta: float) -> void:
+	var dir : float = Input.get_axis("left", "right")
+	velocity.x = dir * speed * delta
+	
+	velocity.y += GRAVITY
+	
+	if is_on_floor() and Input.is_action_just_pressed("jump"):
+		velocity.y = -240
+	
+	move_and_slide()
+```
+
+`is_on_floor` vaut `true` si le joueur est sur le sol. Et `is_action_just_pressed` fonction un peu comme `is_action_pressed` mais n'est vrai que pendant la frame où l'on vient d'appuyer sur jump. Si nous avions utiliser `is_action_pressed` le joueur sauterais à chaque frame et s'envolerait.
+On n'oublie pas non plus de multiplier par delta, autrement les joueurs
+
+Et voilà ! Vous avez un personnage pour un platformer !
+
+_Une dernière note_
+Pour les calculs qui font intervenir de la physique, et ici c'est le cas avec l'appel à la méthode `move_and_slide`. On préfèrera exécuter le code dans la fonction `_physics_process` plutôt que `_process`.
+`_physics_process` est appelée 60 fois par seconde, par défaut, sur toute les configurations. Donc cela permet pour Godot d'effectuer des calculs plus stable numériquement.
+
+En ajoutant une variable pour la vitesse de saut, notre code final ressemble à ça : 
+
 
 ---
++ refaire l'explication du delta, ça sert que pour la gravité par pour la vitesse
++ code final
+
 + intérêt des scènes
 
 
