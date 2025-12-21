@@ -10,7 +10,7 @@ Tout d'abord, voici les sprites que nous allons utiliser :
 
 <img width="48" height="16" alt="Ice" src="https://github.com/user-attachments/assets/c48e31d8-aa7a-4e41-a35e-76ca362c10f2" />
 
-<img width="1980" height="540" alt="Spritesheet" src="https://github.com/user-attachments/assets/5d4f0717-fa67-49fc-9e1b-da72268b84bb" />
+<img width="990" height="270" alt="Spritesheet" src="https://github.com/user-attachments/assets/5d4f0717-fa67-49fc-9e1b-da72268b84bb" />
 
 <img width="176" height="80" alt="TileMap" src="https://github.com/user-attachments/assets/e21bc704-b923-4d3b-80d0-5d07aeb91fb6" />
 
