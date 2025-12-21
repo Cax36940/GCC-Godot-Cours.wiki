@@ -30,7 +30,7 @@ Néanmoins nous avons là un problème, l'image est floue. Cela est dû à l'int
 
 <img width="247" height="74" alt="image" src="https://github.com/user-attachments/assets/ce54a45f-13af-450a-945b-42be47bc62d5" />
 
-<img width="1186" height="414" alt="image" src="https://github.com/user-attachments/assets/66d255de-8add-4f33-ae13-2830eec72616" />
+<img width="593" height="207" alt="image" src="https://github.com/user-attachments/assets/66d255de-8add-4f33-ae13-2830eec72616" />
 
 Puis nous allons dans Général -> Rendu -> Textures et on modifie le "Filtre de texture par défaut" pour le mettre en "Nearest" plutôt qu'en "Linear".
 
