@@ -500,13 +500,13 @@ La gravité n'est pas sencée changer dans notre jeu donc nous allons la déclar
 
 ```gdscript
 var speed : float = 6000
-const GRAVITY : float = 9.81
+const GRAVITY : float = 981
 
 func _process(delta: float) -> void:
 	var dir : float = Input.get_axis("left", "right")
 	velocity.x = dir * speed * delta
 	
-	velocity.y += GRAVITY
+	velocity.y += GRAVITY * delta
 	
 	move_and_slide()
 ```
@@ -514,6 +514,8 @@ func _process(delta: float) -> void:
 Et nous allons ajouter notre gravité à la vitesse de notre joueur à chaque frame.
 Si on lance le jeu on a bien le joueur qui se trouve affecté par la gravité.
 On notera qu'on a bien une gravité positive qui pointe vers le bas car l'axe des Y positif pointe vers le bas.
+
+On n'oublie par non plus de multiplier par `delta` car comme cette accélération est ajoutée à chaque frame les joueurs qui auront plus de FPS risquent d'accélérer plus rapidement.
 
 Enfin, on aimerait s'extirper de la gravité et permettre à notre joueur de suater.
 Pour cela, nous allons ajouter deux conditions.
@@ -525,7 +527,7 @@ func _process(delta: float) -> void:
 	var dir : float = Input.get_axis("left", "right")
 	velocity.x = dir * speed * delta
 	
-	velocity.y += GRAVITY
+	velocity.y += GRAVITY * delta
 	
 	if is_on_floor() and Input.is_action_just_pressed("jump"):
 		velocity.y = -240
@@ -534,21 +536,38 @@ func _process(delta: float) -> void:
 ```
 
 `is_on_floor` vaut `true` si le joueur est sur le sol. Et `is_action_just_pressed` fonction un peu comme `is_action_pressed` mais n'est vrai que pendant la frame où l'on vient d'appuyer sur jump. Si nous avions utiliser `is_action_pressed` le joueur sauterais à chaque frame et s'envolerait.
-On n'oublie pas non plus de multiplier par delta, autrement les joueurs
+Ici, pas besoin de multiplier par `delta` car l'action n'est effectuée que pendant une seule frame et ne dépend pas du taux de réfraîchissement du joueur.
 
+Si on lance le jeu, le personnage se déplace de gauche à droite avec les flèches, et il peux aussi sauter.
 Et voilà ! Vous avez un personnage pour un platformer !
 
 _Une dernière note_
 Pour les calculs qui font intervenir de la physique, et ici c'est le cas avec l'appel à la méthode `move_and_slide`. On préfèrera exécuter le code dans la fonction `_physics_process` plutôt que `_process`.
 `_physics_process` est appelée 60 fois par seconde, par défaut, sur toute les configurations. Donc cela permet pour Godot d'effectuer des calculs plus stable numériquement.
 
-En ajoutant une variable pour la vitesse de saut, notre code final ressemble à ça : 
+En ajoutant une variable pour la vitesse de saut et en ajustant un peu les valeurs, notre code final ressemble à ça : 
+
+```gdscript
+extends CharacterBody2D
+
+var speed : float = 20000
+var jump_speed : float = -30000
+const GRAVITY : float = 1000
+
+func _physics_process(delta: float) -> void:
+	var dir : float = Input.get_axis("left", "right")
+	velocity.x = dir * speed * delta
+	
+	velocity.y += GRAVITY * delta
+	
+	if is_on_floor() and Input.is_action_just_pressed("jump"):
+		velocity.y = jump_speed * delta
+	
+	move_and_slide()
+```
 
 
 ---
-+ refaire l'explication du delta, ça sert que pour la gravité par pour la vitesse
-+ code final
-
 + intérêt des scènes
 
 
