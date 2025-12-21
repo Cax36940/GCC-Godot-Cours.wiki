@@ -541,7 +541,7 @@ Ici, pas besoin de multiplier par `delta` car l'action n'est effectuée que pend
 Si on lance le jeu, le personnage se déplace de gauche à droite avec les flèches, et il peux aussi sauter.
 Et voilà ! Vous avez un personnage pour un platformer !
 
-_Une dernière note_
+_Note :_
 Pour les calculs qui font intervenir de la physique, et ici c'est le cas avec l'appel à la méthode `move_and_slide`. On préfèrera exécuter le code dans la fonction `_physics_process` plutôt que `_process`.
 `_physics_process` est appelée 60 fois par seconde, par défaut, sur toute les configurations. Donc cela permet pour Godot d'effectuer des calculs plus stable numériquement.
 
@@ -566,9 +566,86 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 ```
 
+# Scène
 
----
-+ intérêt des scènes
+Dans cette forma j'ai pu parler de scènes. Mais on peut bien se demander à quoi ça sert ?
+
+Si on reprend notre projet, on a actuellement une seule scène nommée `world`. Dans cette scène on a une arborescence avec tous nos noeuds.
+
+<img width="405" height="441" alt="image" src="https://github.com/user-attachments/assets/ffa05a3c-ba1a-427b-80e6-1e995eb70c96" />
+
+On a vu qu'il est possible de modifier comme on le souhaite les platformes par exemple. Néanmoins, si on veut faire une modification qui impacte toutes les platformes ça peut être plus compliqué. De plus, notre arborescence est plutôt simple, mais pour une jeu entier, cela serait compliquer à maintenir en ayant tout au même endroit.
+
+L'intéret d'une scène est en quelque sorte d'encapsuler les objets qui vont composer notre jeu.
+
+On va prendre un exemple ici. Si on sélectionne une platforme, à droite dans l'inspecteur, sous `CanvasItem -> Visibility` il y a le paramètre `Modulate` qu'on peut modifier, cela modifiera la teinte de notre platforme.
+
+<img width="276" height="355" alt="image" src="https://github.com/user-attachments/assets/82f0cb6d-7483-471e-85f2-167dd3cab728" />
+
+<img width="313" height="558" alt="image" src="https://github.com/user-attachments/assets/60182305-9c43-4a70-b545-21de5bfdeddb" />
+
+<img width="697" height="473" alt="image" src="https://github.com/user-attachments/assets/48286f1c-c1d7-4bfd-aa27-616f9ec7947d" />
+
+Mais si nous voulons changer la couleur de toutes les platformes, c'est relou.
+On va alors créer une scène pour notre platforme. Sur notre noeud platforme on vient faire un clic-droit puis on sélectionne "Sauvegarder la branche en tant que scène..."
+
+<img width="518" height="644" alt="image" src="https://github.com/user-attachments/assets/89ad4db2-dd52-4b21-afd4-0a62d40b22c2" />
+
+Puis on sauvagarde notre scène.
+
+<img width="1041" height="721" alt="image" src="https://github.com/user-attachments/assets/8c1f2c63-6000-4d8f-a605-730a72b0a497" />
+
+Dans notre arborescence de fichier on a alors une scène qui vient d'être créée.
+
+<img width="249" height="204" alt="image" src="https://github.com/user-attachments/assets/1f077782-7861-4739-a04b-ddfcd084a5e4" />
+
+Si on l'ouvre on se retrouve avec une copie de notre noeud avec ses enfants.
+
+<img width="400" height="284" alt="image" src="https://github.com/user-attachments/assets/5617ff14-bd27-4895-b454-a962999f03c1" />
+
+Maintenant on peut supprimer nos platformes et les remplacer par des scènes "platformes.tscn".
+
+<img width="532" height="472" alt="image" src="https://github.com/user-attachments/assets/7191b2a6-e32e-4b33-bab8-a542a02b42e3" />
+
+Pour ajouter une scène platforme dans notre scène principale on vient glisser la scène depuis les panneaux des dossiers directement dans notre scène 2D : 
+
+<img width="532" height="339" alt="image" src="https://github.com/user-attachments/assets/ee19a8df-d7e7-44e5-9496-2125b38c8105" />
+
+On se retrouve alors avec 4 copies de notre platforme : 
+
+<img width="943" height="482" alt="image" src="https://github.com/user-attachments/assets/ceb3b205-00a6-40f5-96b8-1fa24ad2cf2d" />
+
+Actuellement ce n'est pas pratique car il faut replacer les platformes là où elles étaient. En pratique, quand on vaut ajouter un nouvelle objet dans notre monde, on le crée dans une scène à part. Puis on ajoute une instance de cette scène dans le monde.
+
+Une instance d'une scène possède toutes les caractéristiques de cette scène (couleur par défaut, taille par défaut, rotation...) et les partages avec les autres instances. Puis chaque instance va aussi avoir des modifications qui lui sont propre une fois dans le monde.
+
+Dans notre scène platforme, on va alors avoir les paramètres par défaut que toutes les platformes auront.
+Si on reset la rotation, le scaling, la teinte... On va voir que toutes les instances sont modifiée : 
+
+<img width="1043" height="526" alt="image" src="https://github.com/user-attachments/assets/b4782c2e-b281-4b15-aa25-64ab316b8810" />
+
+<img width="1110" height="654" alt="image" src="https://github.com/user-attachments/assets/7d0d7509-7c12-40e7-b052-1635484d5d29" />
+
+Maintenant si on décide de changer la taille par défaut et la teinte, cela sera aussi appliqué à toutes les instances.
+
+<img width="1165" height="544" alt="image" src="https://github.com/user-attachments/assets/b6b28076-4114-48d9-b9f0-be42ff671bbf" />
+
+<img width="950" height="650" alt="image" src="https://github.com/user-attachments/assets/1b922b8d-e22c-457d-be3d-2a99c85f181b" />
+
+Puis les instances peuvent être remodifiée dans le world, mais seront quand même affecté par les modifications de la scène :
+
+<img width="898" height="523" alt="image" src="https://github.com/user-attachments/assets/f3bb4dba-2a00-4773-bd2f-0f169e4a1414" />
+
+<img width="827" height="514" alt="image" src="https://github.com/user-attachments/assets/cf0046d9-9172-46d0-8229-fd196e2b8baa" />
+
+Ici la teine est enlevée dans la scène, donc elle est enlevée sur toutes les platformes.
+Il faut juste faire attention à une chose, si les modifications sont apportées à la racine de la scène, alors il peut n'y avoir aucune modification sur les instances si elles ont déjà une modification dans le monde. Par exemple, avec la disposition des platformes ci-dessus, si je modifie la taille de la platforme dans la scène cela n'affectera pas les platformes car la taille qu'elles ont dans le monde est différent de leur taille par défaut, donc elle l'écrase.
+Ce qu'il faut plutôt faire en général est de modifier seulement les enfants dans la scène et ne pas toucher à la racine.
+
+Nous allons aussi placer notre personnage dans une scène pour que cela soit plus simple à traiter pour la suite.
+Diviser comme cela les différents objets d'un jeu en scène permet aussi de se partager le travail. Par exemple, quelqu'un peut travailler sur l'épée d'un personnage, pendant que quelqu'un d'autre travaille directement sur le personnage, sans qu'il y ait de conflit quand on fusionne le travail par la suite.
+
+Un dernier intérêt des scènes est de pouvoir être instancié dynamiquement. Par exemple, si dans notre jeu nous avons un fusil. Nous allons avoir une scène pour la balle. Et quand on tire, cela va créer une instance de la scène dans le jeu sans que la balle n'existe dans le monde au préalable.
 
 
-
+Cela marque la fin de la séance. Celle-ci est un peu plus longue que les prochaines mais sert à poser les bases de ce que nous ferons pas la suite.
