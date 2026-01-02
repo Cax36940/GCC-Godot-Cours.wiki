@@ -72,8 +72,93 @@ Maintenant nous devrions avoir quelque chose d'un peu plus propre que des têtes
 
 <img width="888" height="505" alt="image" src="https://github.com/user-attachments/assets/613e95cd-f840-49ba-9989-721edbb408c4" />
 
-Quand on lance le jeu il semble manquer quelque chose quand même. Le sprite du joueur est statique. Quand il est debout, quand il cours, quand il saute le srite du joueur est toujours le même et c'est pas top. Nous allons donc ajouter une animation au joueur.
+Quand on lance le jeu il semble manquer quelque chose quand même. Le sprite du joueur est statique. Quand il est debout, quand il cours, quand il saute le sprite du joueur est toujours le même et c'est pas top. Nous allons donc ajouter une animation au joueur.
 
 
 # Animation
 
+## Idle
+Nous allons commencer par ajouter une animation par défaut (Idle) au joueur.
+Pour cela il faut commencer par ajouter un noeud AnimationPlayer à la scène de notre joueur.
+
+<img width="268" height="139" alt="image" src="https://github.com/user-attachments/assets/c7f48959-7c49-4875-bf87-33575984cd27" />
+
+Lorsqu'on clique sur le noeud AnimationPlayer il y a un panneau en bas qui s'ouvre.
+
+<img width="1352" height="245" alt="image" src="https://github.com/user-attachments/assets/0ab83ae7-e405-4836-94c0-9f20dffcf234" />
+
+<img width="251" height="303" alt="image" src="https://github.com/user-attachments/assets/a122b6fc-6230-41e0-97c3-6663a21f41ca" />
+
+<img width="297" height="146" alt="image" src="https://github.com/user-attachments/assets/f6b13ba1-6deb-47a0-a5c3-bd271ea10eb5" />
+
+En cliquant sur le bouton "Animation" il est possible de créer une nouvelle animation que nous allons nommer "Idle".
+Nous avons alors une timeline vide qui apparait dans le panneau. Pour ceux qui on déjà fait un peu de montage vidéo cela va marcher de la même manière, on a l'axe du temps de gauche à droite, et on va avoir différentes pistes permettant de modifier différents paramètres en fonction du temps.
+
+<img width="1344" height="242" alt="image" src="https://github.com/user-attachments/assets/c201af7a-c7ef-4678-8895-76a12520de14" />
+
+<img width="190" height="109" alt="image" src="https://github.com/user-attachments/assets/e9b6351d-f873-42a4-8bcc-c2e322668189" />
+<img width="182" height="85" alt="image" src="https://github.com/user-attachments/assets/5af67fb5-2020-4b6c-a64f-b48a2b4acfae" />
+
+<img width="268" height="53" alt="image" src="https://github.com/user-attachments/assets/52a6a794-c686-4696-a361-1d8333e6fa82" />
+<img width="276" height="72" alt="image" src="https://github.com/user-attachments/assets/0802bfaa-db2f-4d64-b2f4-c43dbc9407c6" />
+
+Nous allons modifier quelques paramètres par défauts. La durée de l'animation va valoir 1.1s à droite et on peut cliquer sur la double flèche pour l'activer. Cela permettra à l'animation de boucler plutôt que ne se lancer qu'une seule fois.
+Enfin, on va mettre l'animation à 10 FPS en mettant la durée entre chaque image à 0.1s.
+
+Maintenant nous allons pouvoir ajouter une piste. Pour cela nous allons sélectionner le sprite de notre joueur. Dans l'inspecteur nous pouvons voir qu'il y a de petite clés avec un + vert dessus. Nous allons cliquer sur la clé à côté du paramètre "Frame".
+
+<img width="272" height="426" alt="image" src="https://github.com/user-attachments/assets/892e5c9d-f51b-4085-89bd-326df041e5a3" />
+
+Puis nous cliquons sur "Créer" dans la popup qui s'affiche.
+On a alors une nouvelle piste qui s'est ajoutée à notre animation.
+
+<img width="263" height="142" alt="image" src="https://github.com/user-attachments/assets/fd313d98-baaa-4890-849a-205f3eb094fb" />
+
+Nous allons continuer de cliquer sur la même icône de clé à côté du paramètre "Frame". Cela va ajouter successivement les différentes frames de notre animation.
+
+<img width="741" height="193" alt="image" src="https://github.com/user-attachments/assets/a1672646-ba7a-461f-976f-5ef8ae5521aa" />
+
+Enfin, nous pouvons cliquer sur l'icône "Play" du panneau d'animation afin de voir notre animation se jouer.
+
+Une animation est une séquence d'image qui, lorsqu'elle est jouée à une certaine vitesse, donne l'illusion d'un mouvement continue. C'est ce qui est utilisé généralement pour les animations 2D et c'est ce que nous faisons ici. Le sprite du joueur est modifié toutes les 0.1 seconde et cela donne l'impression d'un mouvement continue.
+
+Il est possible de créer des pistes pour modifier tous les paramètres de notre joueur. Les numéros de frames que nous avons utilisé ici sont discret de 0 à 10. Mais on pourrait ajouter une piste en utilisant la position du sprite. Ceci est juste un exemple mais si on place deux points (keyframes) pour la position en fonction du temps, les positions intermédiaires seront automatiquement calculé, cela permet une grande variété d'animations.
+
+<img width="290" height="45" alt="image" src="https://github.com/user-attachments/assets/100a8791-a93b-4dea-b53a-39892109880e" />
+
+Néanmoins, si on lance le jeu, l'animation ne se lance pas.
+Pour cela il va falloir ajouter du code.
+
+```gdscript
+func _ready() -> void:
+	$AnimationPlayer.current_animation = "Idle"
+```
+
+En ajoutant ces deux lignes dans le script du player, l'animation devrait être jouée quand le jeu est lancé.
+
+Dans ce code nous utilisons la fonction `_ready` de notre joueur. Cette fonction est appelée automatiquement lorsque le noeud du joueur est ajouté pour la première fois dans notre scène principale, au moment ou on lance le jeu, mais après que tous ses noeuds enfant ait été créés.
+Ici quand cette fonction sera appelée, on lancera l'animation "Idle". Pour cela on récupère le noeud enfant "AnimationPlayer" avec `$AnimationPlayer`, puis on affecte le string `"Idle"` au paramètre `current_animation `.
+
+En ce qui concerne la notation `$`, elle est très pratique pour récupérer un noeud enfant. On peut même récupérer des noeuds enfants d'enfant, par exemple `$Sword/Blade/Particle`. Elle permet aussi de récupérer un autre noeud enfant de notre parent `$"../Platform/Sprite"`. Mais dès que nous modifions le nom du noeud dans l'arborescence il faut aussi le modifier partout où il est utilisé dans le code.
+C'est pourquoi nous allons mettre ce noeud dans une variable.
+
+```gdscript
+var animation_player : AnimationPlayer = $AnimationPlayer
+func _ready() -> void:
+	animation_player.current_animation = "Idle"
+```
+
+Cela permet d'éviter d'avoir partout dans le code des lignes qui dépendent directement du nom du noeud.
+Mais un dernier problème à résoudre est que le noeud enfant n'existe pas dès la création de notre joueur. Il faut alors ajouter le mot clé `@onready`.
+
+```gdscript
+@onready var animation_player : AnimationPlayer = $AnimationPlayer
+func _ready() -> void:
+	animation_player.current_animation = "Idle"
+```
+
+Cela permettra d'attendre que tous les enfants du joueur soient créé avant d'affecter la variable.
+
+## Différentes animations.
+
+On a une animation par défaut, mais quand notre joueur se déplace cela serait bien si l'animation changeait et soit correctement orientée.
