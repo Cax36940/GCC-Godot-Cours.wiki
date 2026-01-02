@@ -162,3 +162,16 @@ Cela permettra d'attendre que tous les enfants du joueur soient créé avant d'a
 ## Différentes animations.
 
 On a une animation par défaut, mais quand notre joueur se déplace cela serait bien si l'animation changeait et soit correctement orientée.
+
+On va d'abord ajouter deux autres animations à notre AnimationPlayer, l'une sera pour l'animation de course, et l'autre pour l'animation de saut.
+
+<img width="1334" height="203" alt="image" src="https://github.com/user-attachments/assets/d56c4856-ef06-4004-9921-b5ea97020f21" />
+
+<img width="1340" height="181" alt="image" src="https://github.com/user-attachments/assets/7adc7e57-ec48-4064-a75b-04796ca4909f" />
+
+On ajoute alors une nouvelle animation nommée "Run", celle-si dure 0.8s et boucle, elle est composée de 8 frames, les frames numéro 11 à 18 incluses.
+Puis on a l'animation "Jump" qui dure 0.3 et boucle elle aussi. Elle est composée de 3 frames n°22, 23 et 24.
+
+Mais il faut aussi 
+
+
