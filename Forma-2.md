@@ -172,6 +172,112 @@ On va d'abord ajouter deux autres animations à notre AnimationPlayer, l'une ser
 On ajoute alors une nouvelle animation nommée "Run", celle-si dure 0.8s et boucle, elle est composée de 8 frames, les frames numéro 11 à 18 incluses.
 Puis on a l'animation "Jump" qui dure 0.3 et boucle elle aussi. Elle est composée de 3 frames n°22, 23 et 24.
 
-Mais il faut aussi 
+Il reste alors à modifier le code pour que la bonne animation soit jouée.
+
+```gdscript
+	if !is_on_floor():
+		animation_player.current_animation = "Jump"
+	elif dir != 0:
+		animation_player.current_animation = "Run"
+	else :
+		animation_player.current_animation = "Idle"
+```
+
+En ajoutant ceci à notre `_physics_process` cela permet de changer d'animation en fonction de si on se trouve en l'air et si on maintient une direction.
+
+Quand on lance le jeu les animation se jouent correctement. Néanmoins le joueur n'est pas correctement orienté.
+
+## Orientation du joueur
+
+Avant de correctement orienter le joueur il y a un petit truc à faire. Certain pourrait avoir un problème au niveau des collisions. En effet, le sprite du joueur est moins large quand il saute que quand il court. Donc on pourrait avoir l'impression que le joueur collisionne avec un mur sans qu'il ne le touche.
+
+<img width="340" height="341" alt="image" src="https://github.com/user-attachments/assets/e7437e05-de10-40d9-8f7f-f169ac69d21d" />
+
+<img width="293" height="380" alt="image" src="https://github.com/user-attachments/assets/059ca4c6-ec8b-4bcd-9749-9129479a2649" />
+
+Et en effet si on compare nos deux animations on voit bien que la collision ne suit pas le joueur. Mais dans une animation on n'est pas obligé de ne modifier que le sprite du joueur. On peut modifier n'importe quel paramètre en fonction du temps. On peut même appeler des méthodes !
+
+On va alors ajouter des keyframes pour la collision du joueur.
+Pour cela on commence par ajouter les keyframes pour l'animation Idle.
+
+On sélectionne la collision du joueur et on ajoute des keyframes pour la `Size` de la shape de la collision ainsi que pour sa `Position`.
+
+<img width="277" height="580" alt="image" src="https://github.com/user-attachments/assets/8bcda59d-07c4-45d9-9e42-80065197679f" />
+
+<img width="338" height="219" alt="image" src="https://github.com/user-attachments/assets/0786c2ed-bbf9-4f24-99d4-4b67a6fe1b53" />
+
+Puis on peut faire la même chose pour l'animation de Jump et de Run. On sélectionne l'animation, on sélectionne la collision, on positionne correctement la collision, puis on ajoute la keyframe. Maintenant si on lance une animation, puis qu'on en lance un autre, la collision devrait être positionnée correctement.
+
+<img width="277" height="325" alt="image" src="https://github.com/user-attachments/assets/6fcbaae1-c547-4cb1-827c-465452ae8ddd" />
+<img width="242" height="343" alt="image" src="https://github.com/user-attachments/assets/7f913af3-cd80-4107-9b50-02e91496322c" />
+<img width="286" height="319" alt="image" src="https://github.com/user-attachments/assets/a172e943-d203-4658-8ec0-88f0e92d7253" />
+
+Le fait d'avoir comme cela une hitbox animée qui suit le movement du sprite est assez utilisée. On peut le retrouver dans _Super Smash Bros_ par exemple.
+
+![mewtwo_air](https://static.wikia.nocookie.net/ssb/images/9/94/Mewtwouair.gif)
+
+Un dernier paramètre que l'on va ajouter à l'animation est le booléen `HFlip` du sprite.
+
+<img width="271" height="334" alt="image" src="https://github.com/user-attachments/assets/e7594890-e24e-4255-980b-70457272a164" />
+
+C'est le paramètre dont on va se servir pour retourner notre personnage.
+
+Maintenant nous allons renomemr chacune de nos animations. Pour cela on sélectionne une animation et on clique sur le bouton "Animation" puis on sélectionne "Renommer".
+
+<img width="292" height="345" alt="image" src="https://github.com/user-attachments/assets/b28e9f4c-9fdd-4413-9155-acce9210f40e" />
+
+Et on peut renommer comme cela nos trois animation "Idle", "Jump" et "Run" en "Idle_Right", "Jump_Right" et "Run_Right".
+Comme vous pouvez le deviner on va maintenant dupliquer nos animations pour avoir les mêmes mais orientées vers la gauche. On pourrait s'amuser en ayant que trois animations et en gérant le flip avec du code, mais la collision doit aussi est modifiée quand on passe d'une orientation de droite à gauche.
+Donc on préfère ici dupliquer les aniamtions.
+
+Pour dupliquer une animation on va encore une fois cliquer sur le bouton "Animation" et sélectionner "Dupliquer". Cela nous propose de renommer notre animation. On donne alors le même nom en changeant "Right" en "Left".
+
+<img width="235" height="226" alt="image" src="https://github.com/user-attachments/assets/350e35fc-bb04-475e-865a-5e1741877d76" />
+<img width="299" height="139" alt="image" src="https://github.com/user-attachments/assets/d6c3fe8e-74a5-481b-a22d-6c26d84ae3e1" />
+
+Maintenant il ne reste qu'à remettre les valeurs correctes de `HFlip` et de la `Position` de la collision pour chaque animation orientée vers la gauche.
+Pour cela faite bien attention à être sur le temps 0 de votre animation et utiliser l'icône de clé pour modifier les valeurs. 
+
+<img width="274" height="339" alt="image" src="https://github.com/user-attachments/assets/03268532-0783-4e0b-9757-9dafc421e21a" />
+
+On se retrouve alors avec nos trois animation correctement orientées vers la gauche.
+
+<img width="315" height="332" alt="image" src="https://github.com/user-attachments/assets/1b8951e1-5a20-4ed1-b185-22cf8fd7eacb" />
+<img width="235" height="418" alt="image" src="https://github.com/user-attachments/assets/c008067b-7dc9-4085-b3a6-9833e11e7754" />
+<img width="329" height="352" alt="image" src="https://github.com/user-attachments/assets/cf092f34-4c19-43c6-94c7-7b0a8758d796" />
+
+Maintenant en ajoutant une variable au script : 
+
+```gdscript
+var animation_direction : float = 1.0
+```
+
+Puis en remplaçant l'ancien code qui gérait l'animation par celui-ci : 
+
+```gdscript
+	if dir :
+		animation_direction = dir
+	
+	if animation_direction == 1.0 :
+		if !is_on_floor():
+			animation_player.current_animation = "Jump_Right"
+		elif dir != 0:
+			animation_player.current_animation = "Run_Right"
+		else :
+			animation_player.current_animation = "Idle_Right"
+	elif animation_direction == -1.0 :
+		if !is_on_floor():
+			animation_player.current_animation = "Jump_Left"
+		elif dir != 0:
+			animation_player.current_animation = "Run_Left"
+		else :
+			animation_player.current_animation = "Idle_Left"
+```
+
+On obtient bien ce que l'on souhaite. Mais on se rend aussi compte que si on voulait plus d'animation, des animations d'attaques au sol, des animations d'attaques dans les airs... Le code va commencer à être une enfer à maintenir. C'est pourquoi on va voir comment utiliser le noeud `AnimationTree` pour simplifier cela. Dans notre cas ça peut être un peu lourd à utiliser car on a que trois animations. Mais c'est bien de savoir ce qu'il est possible de faire avec Godot.
+
+## Animation Tree
 
 
+
+# Tilemap
