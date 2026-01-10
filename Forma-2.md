@@ -278,6 +278,194 @@ On obtient bien ce que l'on souhaite. Mais on se rend aussi compte que si on vou
 
 ## Animation Tree
 
+On va ajouter un noeud AnimationTree à la scène de notre joueur. 
 
+<img width="678" height="216" alt="image" src="https://github.com/user-attachments/assets/9a39e908-0313-4061-b4a0-849e84154ddd" />
+
+Comme souvent on a un warning. Ici il faut ajouter une racine pour notre AnimationTree. On va alors mettre une AnimationNodeStateMachine.
+
+<img width="272" height="340" alt="image" src="https://github.com/user-attachments/assets/bd58ba7a-a61f-485a-80e0-7a772ee1afbf" />
+
+Nous allons aussi lier notre AnimationPlayer à notre AnimationTree en cliquant sur "Assigner..."
+
+<img width="627" height="201" alt="image" src="https://github.com/user-attachments/assets/bce73228-f99a-424b-8e4a-a529198c8397" />
+
+On a alors une zone d'édition de graphe qui s'affiche en bas. Nous allons traîter nos animation comme des états. Nous avons un état "Idle", un état "Run" et un état "Jump". Pour représenter nos états ici nous allons faire un clique droit et ajouter un "BlendSpace1D"
+
+<img width="1351" height="388" alt="image" src="https://github.com/user-attachments/assets/2741351a-6082-486b-a74f-67eb2fbe8c3e" />
+
+On va même en ajouter 3 et les renommer "Idle", "Run" et "Jump".
+
+<img width="595" height="203" alt="image" src="https://github.com/user-attachments/assets/8c32ad01-1829-4844-b02b-9e1c7a266d5b" />
+
+On peut venir éditer nos état en cliquant sur le petit crayon à côté du nom.
+
+<img width="350" height="217" alt="image" src="https://github.com/user-attachments/assets/2e9c10f4-dd30-4264-96e7-7e397f8cb944" />
+
+<img width="1349" height="510" alt="image" src="https://github.com/user-attachments/assets/6290b8d6-c6a6-4dcb-a4cc-7ed14b624dfa" />
+
+Ici nous avons un axe allant de -1 à 1. Il y a trois outils pour la souris en haut à gauche 
+<img width="107" height="42" alt="image" src="https://github.com/user-attachments/assets/78cdfd3c-4941-4aaa-a959-a7de9069dd1a" />
+.
+
+Avec le premier on peut déplacer le curseur sur l'axe. 
+<img width="25" height="25" alt="image" src="https://github.com/user-attachments/assets/0c9442e7-8362-4749-9ad9-4f93d0ed7bcb" />
+
+Ce curseur va permettre d'indiquer dans quelle animation nous sommes. Par la suite nous modifierons sa valeur depuis le code.
+
+Et avec le deuxième nous pouvons placer des animations avec le clique droit. 
+
+<img width="377" height="291" alt="image" src="https://github.com/user-attachments/assets/df0f0737-9e8c-4374-8e21-4351fb97c1d7" />
+
+On va alors ajouter les animations "Idle_Left" et "Idle_Right", puis on les positionnes respectivement à gauche en -1.0 et à droite en 1.0.
+
+<img width="97" height="272" alt="image" src="https://github.com/user-attachments/assets/62b4921a-cbe7-41fa-b5ba-b5b6d5b176d7" />
+<img width="116" height="281" alt="image" src="https://github.com/user-attachments/assets/82eae554-9b93-48d1-868a-ddc2045a8324" />
+
+On effectue la même chose pour les états "Run" et "Jump". On ajoute pour chaque les deux états "_Left" et "_Right" en -1.0 et 1.0.
+
+Maintenant on retourne sur la racine de notre AnimationTree. Nous allons sélectionner l'outils de création de transition.
+On fait en sorte que la petit icône "Auto Advance" 
+<img width="34" height="37" alt="image" src="https://github.com/user-attachments/assets/dfd0d3fd-7815-45c6-a0b7-7d8f61c84fa3" /> 
+soit bien sélectionnée en bleu, puis on tire une ligne entre "Start" et "Idle". La flèche qui apparaît devrait être verte.
+
+<img width="660" height="188" alt="image" src="https://github.com/user-attachments/assets/38a405bc-727d-4ebb-8f3c-7e03f1b90fcc" />
+
+Puis, on désélectionne "Auto Advance" et on trace des lignes dans les deux sens entres chaque états. 
+
+<img width="502" height="182" alt="image" src="https://github.com/user-attachments/assets/e89644e7-1141-4756-9593-ffeb1c18d642" />
+
+On a ici ce qu'on appelle une machine à état (state machine en anglais). Vous le verrez (ou avez vu) le principe en cours normalement. Simplement, on commance dans l'état "Start", puis ici on a une transition vers "Idle" qui va se faire automatiquement. Puis avec le code, on va contrôler vers quelle état on passe, et cela changera notre animation. L'animation choisie dépendra de l'état dans lequel on est, et de la valeur du curseur dans l'état actuel, -1.0 (Left) ou bien 1.0 (Right).
+
+Ici nous n'avons que trois animations donc c'est plutôt simple. En pratique on peut avoir des dizaines d'animations et c'est plus simple de les gérer depuis un graphe que depuis le code.
+
+---
+Je digresse un peu pour voir l'usage d'une telle machine à état.
+
+### Exemple 1
+
+Si on prend l'exemple d'un personnage qui s'assoit sur une chaise. On va avoir l'animation ou le personnage est debout "Standing", l'animation ou le personnage s'assoit "Sitting_Begin", l'animation ou le personnage est assit "Sitting_Idle" et l'animation ou le personnage se relève "Sitting_End".
+Ici on a deux transitions qui vont être contrôlées par le code. Le joueur, ou une horloge interne, choisit le moment où le personnage s'assoit et se relève. On gère automatiquement, ici avec les flèches vertes, les transitions entre l'animation où le personnage s'assoit et où il est assit. De même pour la transition entre le moment où le personnage se relève et le moment où il est debout.
+
+<img width="533" height="200" alt="image" src="https://github.com/user-attachments/assets/7a050612-bfec-468a-b1e2-a9eb83d8e173" />
+
+### Exemple 2
+
+Nous avons utiliser des "BlendState1D" où on contrôle une variable sur un axe et on a la bonne animation en fonction de sa valeur (c'est détaillé dans la suite). Mais on a aussi des "BlendState2D" ou ici on contrôle une variable sur deux axes. 
+
+<img width="1355" height="581" alt="image" src="https://github.com/user-attachments/assets/c461dadc-8366-423c-a0a8-1fb9b2521ad7" />
+
+Cela peut être pratique pour les jeux 2D isométriques. Si on prend Mario & Luigi. On a 8 degrés de libertés pour la direction.
+
+<img width="691" height="101" alt="image" src="https://github.com/user-attachments/assets/b5f685b7-55d5-4fca-afc0-d20a3ba777a7" />
+
+On a alors 8 versions de chaque animation, pour chaque direction. On a donc 8 animations de marche : 
+
+<img width="694" height="677" alt="image" src="https://github.com/user-attachments/assets/0f312b8e-7063-4202-8259-45041408800a" />
+
+Et là on se rend compte que si on gère tout ça depuis le code ça va vite être relou. Mais avec le "BlendState2D" on peut placer une animation dans chaque coins et sur chaque côté, puis on modifie simplement une variable 2D qui dictera l'animation à jouer.
+
+On ne va pas rentrer dans les détails mais les animations, en plus des machines à états, sont des outils assez puissant permettant pas mal de choses.
+- Fin de la digression
+---
+
+On part maintenant sur le code.
+On commance par ajouter deux variables. On récupère ici l'enfant l'AnimationTree et un "AnimationNodeStateMachinePlayback", il s'agit de l'objet qui nous permet de modifier le curseur à l'intérieur des états.
+
+```gdscript
+@onready var anim_tree : AnimationTree = $AnimationTree
+@onready var anim_state : AnimationNodeStateMachinePlayback = anim_tree.get("parameters/playback")
+```
+
+On va pouvoir remplacer nos conditions qui dépendaient de la direction par les conditions sans la direction, et cette fois si on contrôle les transitions entre état de l'AnimationTree.
+
+```gdscript
+# On remplace ce code
+	if animation_direction == 1.0 :
+		if !is_on_floor():
+			animation_player.current_animation = "Jump_Right"
+		elif dir != 0:
+			animation_player.current_animation = "Run_Right"
+		else :
+			animation_player.current_animation = "Idle_Right"
+	elif animation_direction == -1.0 :
+		if !is_on_floor():
+			animation_player.current_animation = "Jump_Left"
+		elif dir != 0:
+			animation_player.current_animation = "Run_Left"
+		else :
+			animation_player.current_animation = "Idle_Left"
+# Par celui-ci
+	if !is_on_floor():
+		anim_state.travel("Jump")
+	elif dir:
+		anim_state.travel("Run")
+	else :
+		anim_state.travel("Idle")
+```
+
+Enfin on va remplacer notre variable `animation_direction` par une méthode `set_direction`.
+
+```gdscript
+#...
+	if dir :
+		set_direction(dir)
+#...
+
+
+func set_direction(direction : float) -> void :
+	anim_tree["parameters/Idle/blend_position"] = direction
+	anim_tree["parameters/Run/blend_position"] = direction
+	anim_tree["parameters/Jump/blend_position"] = direction
+```
+
+Finalement on remplace entièrement notre variable `animation_player`. On n'a plus besoin de set la l'animation courante dans le `_ready()`, néanmoins on initialise quand même l'orientation.
+
+Le code final ressemble à ceci : 
+
+```gdscript
+extends CharacterBody2D
+
+var speed : float = 20000
+var jump_speed : float = -30000
+const GRAVITY : float = 1000
+
+@onready var anim_tree : AnimationTree = $AnimationTree
+@onready var anim_state : AnimationNodeStateMachinePlayback = anim_tree.get("parameters/playback")
+
+var animation_direction : float = 1.0
+
+func _ready() -> void:
+	set_direction(1.0)
+	
+func _physics_process(delta: float) -> void:
+	var dir : float = Input.get_axis("left", "right")
+	velocity.x = dir * speed * delta
+	
+	velocity.y += GRAVITY * delta
+	
+	if is_on_floor() and Input.is_action_just_pressed("jump"):
+		velocity.y = jump_speed * delta
+	
+	move_and_slide()
+	
+	if dir :
+		set_direction(dir)
+	
+	if !is_on_floor():
+		anim_state.travel("Jump")
+	elif dir :
+		anim_state.travel("Run")
+	else :
+		anim_state.travel("Idle")
+
+func set_direction(direction : float) -> void :
+	anim_tree["parameters/Idle/blend_position"] = direction
+	anim_tree["parameters/Run/blend_position"] = direction
+	anim_tree["parameters/Jump/blend_position"] = direction
+
+```
+
+Si tout fonctionne correctement vous devriez avoir le même résultat qu'avant, mais le code est un peu plus simple à gérer. On pourrait même avoir une liste de nom d'animation et mettre une boucle dans `set_direction` si on veut avoir plus d'animations.
 
 # Tilemap
