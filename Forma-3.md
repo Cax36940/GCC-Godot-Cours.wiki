@@ -140,7 +140,7 @@ Ici le signal (le petit logo rouge
 ) est body_entered, et est émis à chaque fois qu'un body entre dans la zone.
 Et on voit qu'il possède un slot (le petit logo vert
 <img width="26" height="23" alt="image" src="https://github.com/user-attachments/assets/5bdcfa62-f809-46b4-ba1d-2dd7aca48b69" />
-) qui est une méthode qui sera appelée à chaque fois que le signal est émis. On peut avoir plusieurs slot pour un même signal. L'inverse est aussi vrai même si ça à moins d'intérêt.
+) qui est une méthode qui sera appelée à chaque fois que le signal est émis. On peut avoir plusieurs _slot_ pour un même _signal_. L'inverse est aussi vrai on peut attacher plusieurs _signals _au même _slot_.
 
 ---
 
@@ -153,7 +153,7 @@ func _on_body_entered(body: Node2D) -> void:
 	body.die()
 ```
 
-Quand le body touche la zone, il meurt. Actuellement cela ne va pas marcher car on n'a pas de méthode die dans le Player. On va donc l'ajouter.
+Quand le body touche la zone, il meurt. Actuellement cela ne va pas marcher car on n'a pas de méthode `die()` dans le Player. On va donc l'ajouter.
 
 ## Fonction de mort
 
@@ -173,7 +173,7 @@ func die():
 ```
 
 On ajoute une variable spawn_position qui va stocker la position initiale du joueur dans la fonction _ready. Pour rappel, la méthode _ready est appelée une fois au moment ou notre scène rejoint l'arborescence du jeu.
-Enfin on a une méthode die, qui simplement reset notre position.
+Enfin on a une méthode _die()_, qui reset simplement notre position.
 
 Maintenant si on relance le jeu et qu'on saute dans le vide, on respawn bien à notre position initiale.
 
@@ -245,7 +245,7 @@ Nous allons maintenant créer un ennemi assez simple sur lequel on peut sauter c
 Tout d'abord on va créer la scène ennemi.
 Cet ennemi va être composé d'un StaticBody2D à la racine, puis de trois enfants, un sprite, une collision2D et un animation player.
 
-Le fichier pour le sprite de l'ennemi est accessible si dessous, ou alors il peut être trouvé sur le discord GCC dans le channel #godot.
+Le fichier pour le sprite de l'ennemi est accessible si dessous.
 
 <img width="112" height="32" alt="Enemy" src="https://github.com/user-attachments/assets/191e0ddf-4fde-45f4-87c2-59bec3c3f2ca" />
 
@@ -288,7 +288,7 @@ Yay ! On peut maintenant placer notre ennemi dans la scène principale et quand 
 
 <img width="204" height="134" alt="image" src="https://github.com/user-attachments/assets/01c9e215-4c83-428b-b646-532eabdc11fd" />
 
-Maintenant on peut que quand on saute sur cette ennemi il DISPARAISSE.
+Maintenant on veut que quand on saute sur cette ennemi il DISPARAISSE.
 
 Pour cela on va réutiliser ce qu'on a apprit tout à l'heure et on va ajouter une Area2D dans le Player en dessous de ses pieds.
 
@@ -300,7 +300,7 @@ On la place sous les pieds du joueur :
 
 <img width="781" height="289" alt="image" src="https://github.com/user-attachments/assets/091e4638-8e51-4775-9469-c3a8a95482d8" />
 
-Il est à noté qu'on peut modifier la couleur de la collision shape à droite dans Debug Color.
+Il est à noter qu'on peut modifier la couleur de la collision shape à droite dans Debug Color.
 
 <img width="371" height="826" alt="image" src="https://github.com/user-attachments/assets/a2af5912-9b21-4ed4-a4ee-f0b8454c8eb0" />
 
@@ -417,7 +417,7 @@ Comme les enfants sont chargé après leur parent. Il faut attendre onready pour
 On a pu faire ça plus haut avec l'animation player de l'ennemi.
 
 Cette fois-ci le @onready à une autre fonction.
-Il est possible en jouant à des jeux que parfois il y ait des pics de lague quand on arrive dans une nouvelle zone, ou bien qu'on ennemi attaque pour la première fois. En fait, charger des fichiers depuis un SSD ça peut être long.
+Il est possible en jouant à des jeux que parfois il y ait des pics de lague quand on arrive dans une nouvelle zone, ou bien qu'un ennemi attaque pour la première fois. En fait, charger des fichiers depuis un SSD ça peut être long.
 Donc ce qui se passe ici c'est que ce chargement se fait au tout début du jeu.
 Comme ça le jeu met légèrement plus de temps à se lancer mais après on a aucun lague.
 
@@ -477,7 +477,7 @@ Puis on va sur les trois point et on coche le fait d'avoir le jeu dans notre fen
 
 <img width="378" height="129" alt="image" src="https://github.com/user-attachments/assets/4890bd49-137d-476c-8f1e-74ac702261c8" />
 
-jsp pourquoi mais là ça marche pas sur mon PC fixe mais sinon sur mon pc portable ça marchait ;(
+Je sais pas pourquoi mais là ça marche pas sur mon PC fixe mais sinon sur mon pc portable ça marchait ;(
 
 Un usage utile est pour changer des variables : dans le joueur on a la vitesse de saut par exemple.
 On ne peut pas la modifier dans le menu car elle est définie comme constante, mais si on la définie comme variable on peut venir modifier la hauteur de saut pendant le jeu.
