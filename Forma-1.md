@@ -1,4 +1,4 @@
-Bienvenu sur cette première formation Godot. Durant cette formation on verra la base de Godot que sont les noeuds, les scènes et le GDScript.
+Bienvenue sur cette première formation Godot. Durant cette formation on verra la base de Godot que sont les nœuds, les scènes et le GDScript.
 
 # Création d'un nouveau projet
 
