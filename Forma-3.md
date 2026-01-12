@@ -17,7 +17,7 @@ Si on prend en main notre joueur et qu'on saute dans le vide, actuellement on vo
 ## Caméra
 Si on dézoom dans notre scène on peut voir un rectangle bleu-rose, il s'agit de la zone visible par la caméra par défaut. Cette caméra est statique, et on préfèrerait qu'elle suive le joueur. On va alors aller dans la scène du joueur et ajouter un noeud `Camera2D`.
 
-<img width="1163" height="286" alt="image" src="https://github.com/user-attachments/assets/eeed1b8e-2a95-470a-80b0-ea5baa0d9f98" />
+<img width="580" height="143" alt="image" src="https://github.com/user-attachments/assets/eeed1b8e-2a95-470a-80b0-ea5baa0d9f98" />
 
 Et voilà ! Oui oui, c'est tout. On peut sauvegarder, et si on retourne dans notre scène principale on peut voir un rectangle rose, il s'agit de la caméra, mais maintenant, elle est centrée sur notre joueur.
 
