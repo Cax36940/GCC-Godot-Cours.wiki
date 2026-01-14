@@ -469,3 +469,145 @@ func set_direction(direction : float) -> void :
 Si tout fonctionne correctement vous devriez avoir le même résultat qu'avant, mais le code est un peu plus simple à gérer. On pourrait même avoir une liste de nom d'animation et mettre une boucle dans `set_direction` si on veut avoir plus d'animations.
 
 # Tilemap
+
+Pour cette section on ne va pas avoir besoin de coder une seule ligne de code. Certains vont peut être trouver ça super ! Néanmoins nous allons devoir pas mal utiliser la souris donc ceux qui sont au pad accrocher vous ;)
+
+Dans cette partie nous allons apprendre à utiliser les `TileMaps`. C'est un outils très pratique pour pouvoir créer très rapidement le terrain d'un niveau. Jusqu'ici on avait simplement des platformes, mais si on veut créer un niveau entier ça va prendre du temps. Les `TileMap` permettent de faire pas mal de choses mais là on va s'en servir pour faire tout ce qui va faire le sol et les murs de notre platformer. Cela s'utilise un peu comme dans Mario Maker. 
+
+<img width="450" height="253" alt="image" src="https://github.com/user-attachments/assets/58e9240b-504a-4b72-bef8-847fb5a8e0af" />
+
+## Tileset
+
+Nous allons revenir sur notre scène principale.
+
+<img width="1637" height="931" alt="image" src="https://github.com/user-attachments/assets/4b5bfa98-9474-4313-8b64-6f322a1063cc" />
+
+Depuis ici on va rajouter un noeud `TileMapLayer`.
+
+<img width="265" height="224" alt="image" src="https://github.com/user-attachments/assets/a0989700-ca33-4869-b425-f4ee9e8c3db5" />
+
+Puis dans la `TileMapLayer` on va ajouter un `TileSet` en cliquant sur **<vide>** puis sur `TileSet`.
+
+<img width="404" height="326" alt="image" src="https://github.com/user-attachments/assets/4f856b6f-c496-4b25-9caa-c717930e4dea" />
+
+La tilemap va correspondre à une grille dans laquelle on peut placer des éléments. Le tileset va correspondre à l'ensemble d'objet qu'on peut placer dans cette grille.
+
+<img width="176" height="80" alt="TileMap" src="https://github.com/user-attachments/assets/117c18db-7a14-4ecf-be25-243e4cac6ee2" />
+
+Vous pouvez récupérer l'image si dessus. Elle représent des tuiles pour un terrain de glace.
+
+Si en bas on clique sur l'onglet "TileSet", on peut venir faire glisser "TileMap.png" dans l'encard "Sources de tuile". Une popup s'ouvre et vous pouvez cliquer sur "Oui".
+
+<img width="849" height="559" alt="image" src="https://github.com/user-attachments/assets/d1299cec-e1d6-4a00-9ebe-ea40dcc2f74d" />
+
+Puis si on retourne sur l'onglet "TileMap" on doit pouvoir voir notre image dans l'onglet "Tuiles". 
+Avec ceci on peut directement sélectionner une tuile et dessiner dans la scène, cela va placer la tuile selon une grille.
+
+<img width="821" height="807" alt="image" src="https://github.com/user-attachments/assets/9210b2ba-5067-4785-a44b-c63b0a9ee5a7" />
+
+Vous pouvez aussi sélectionner plusieurs tuiles, cela permet de placer directement un pettern dans la scène.
+
+<img width="760" height="754" alt="image" src="https://github.com/user-attachments/assets/a35ba322-1a4e-44e5-ba50-7b64d72458ba" />
+
+Néanmoins, dès qu'on veut faire des trucs plus grand ça devient long car il faut changer de tuile sélectionnée pour que les bord soient propre avec le sprite actuel. Pour simplifier le processus il y a un système appelé autotile, mais cela nécessite un peu de travail au préalable.
+
+## Autotile
+
+Si on clique sur le `TileSet` dans l'inspecteur, on peut venir modifier les paramètres de la tileset directement. On va ici ajouter un "Terrain Set" en cliquant sur "Ajouter un élément". Puis on ouvre le sous-menu "Terrain" et on ajoute un élément. On a alors un terrain avec un nom et une couleur qu'on peut modifier.
+
+<img width="280" height="357" alt="image" src="https://github.com/user-attachments/assets/c1e7b62b-7731-48a3-9f82-daf440a875b3" />
+<img width="318" height="179" alt="image" src="https://github.com/user-attachments/assets/d94b24ef-b3e6-49a0-aa68-da28ad9b2e0d" />
+<img width="305" height="194" alt="image" src="https://github.com/user-attachments/assets/3d7573f4-ed28-4c3c-8779-88db5b9dfc36" />
+
+Les éléments terrains servent pour différencier des types de terrains. Pour un jeu on pourrais retrouver du sable, de la roche, de la glace, de la verdure... Ici nous allons avoir qu'un seul type de terrain qui sera de la glace.
+
+Puis on revient sur l'onglet "TileSet". On clique sur l'onglet "Peindre" au milieu, puis on sélectionne "Terrains", "errain Set 0" et "Terrain 0".
+On va d'abord cliquer et sélectionner toutes les tuiles pour quelles passent de sombres à claires. 
+
+<img width="505" height="273" alt="image" src="https://github.com/user-attachments/assets/f54e131f-523a-49ca-b22d-47c5633dd738" />
+
+On remarquera qu'on peut désormais peindre avec la couleur de notre "Terrain 0" sur les tuiles.
+
+<img width="299" height="282" alt="image" src="https://github.com/user-attachments/assets/ac86e634-833d-4c74-a717-6af6f2951fcc" />
+
+Chacune de nos tuiles est divisée en 9 (3 par 3). Ici, nous allons peindre, le milieu de chaque tuile par défaut, et on va colorer les côtés de chaque tuiles qui correspondrait à un endroit qui serait en contact direct avec un voisin.
+Qu'est ce que ça veut dire ?
+
+En fait, la coloration qu'on fait là va être interprétée pour le placement automatique du bon sprite en fonction des sprites voisins.
+Ici, le sprite de la tuile du milieu doit être placée automatiquement si elle est entourée d'une tuile à sa gauche, et d'une tuile à sa droite.
+
+<img width="590" height="204" alt="image" src="https://github.com/user-attachments/assets/f0d77918-3234-4581-81c1-dba3b85aef73" />
+
+Autrement, on va se retrouver avec un bout de platformer qui ne semble pas correct.
+
+<img width="693" height="286" alt="image" src="https://github.com/user-attachments/assets/ce4046e0-4c8b-4c31-a378-b6b924c3edba" />
+
+
+<img width="424" height="438" alt="image" src="https://github.com/user-attachments/assets/5efcddc3-fbcf-4e0b-95ce-f658fd2a7411" />
+
+<img width="606" height="437" alt="image" src="https://github.com/user-attachments/assets/672fc839-861f-4316-9f7d-c04025648b7a" />
+
+Finalement, on se retrouve à colorer sur chaque tuile tous les carrés qui ne contiennent pas de pixel transparent.
+
+
+Maintenant, si on retourne dans l'onglet "TileMap" puis qu'on va dans l'onglet "Terrain", on a la première icône qui représente l'autotile. On n'a plus besoin de sélectionner de tuile à poser, on peut juste déssiner tout ce qu'on souhaite et l'autotile s'occupe du reste.
+
+<img width="1288" height="673" alt="image" src="https://github.com/user-attachments/assets/8a56579e-0e76-4f01-99ab-8fac69094798" />
+
+J'ai mis le scale du noeud "TileMapLayer" à 5.0. On peut donc dessiner des platformes comme on le souhaite beaucoup plus rapidement.
+Mais si on lance le jeu il reste un problème, les tuiles qu'on pose n'ont pas de collision.
+
+<img width="480" height="298" alt="image" src="https://github.com/user-attachments/assets/bbaa60dc-44ba-4814-b43c-7020d6c1bfcb" />
+
+## Physique
+
+On retourne alors sur le `TileSet` dans notre inspecteur. Nous allons lui ajouter un "Physics Layer" en cliquant sur "Ajouter un élément".
+
+<img width="331" height="416" alt="image" src="https://github.com/user-attachments/assets/7a39615d-04e4-4b2d-8ce8-c99ba9567b56" />
+
+Cette fois-ci, dans l'onglet "TileSet", dans l'onglet "Peindre", au lieu de "Terrains" on peut sélectionner "Calque physique 0".
+
+<img width="1285" height="389" alt="image" src="https://github.com/user-attachments/assets/582464ec-2f3f-4629-8a32-629926956116" />
+
+Ici, on va pouvoir peindre les colisions qui correspondent à nos sprites.
+On va commencer par activer la grille aimentée.
+
+<img width="597" height="377" alt="image" src="https://github.com/user-attachments/assets/75e0ed4e-2e90-4069-8a13-c12456131c9b" />
+
+Si on clique sur une tuile, on vois que cela la teint entièrement en bleu. Cela correspond au carré bleu qu'on a sur la droite. Cela désigne en quelque sorte la forme de notre pinceau.
+
+On peut venir modifier la forme de cette collision puis en recliquant sur notre tuile on se retrouve avec une collision plus conforme au sprite.
+
+<img width="666" height="407" alt="image" src="https://github.com/user-attachments/assets/e1bbd84d-1fd0-428c-a9b6-19111fb24446" />
+
+On va devoir ainsi dessiner la forme de la collision pour chaque tuile, puis venir cliquer sur notre tuile pour la peindre avec cette collision.
+Cela prend du temps, mais il y a deux raccourcies utiles.
+
+- R : permet de rotate de 90° la collision
+- H : permet une symétrie verticale
+- V : permet une symétrie horizontale (oui c'est inversé c'est chelou)
+
+Comme au final il y a pas mal de symétrie dans le sritesheet ça prend pas autant de temps que ça.
+On peut ajouter des points en cliquant sur les côtés de notre collision, et on peut enlever des points en faisant clic-droit dessus.
+
+<img width="135" height="119" alt="image" src="https://github.com/user-attachments/assets/bdb4c218-2620-4354-a040-a01cd29eac87" />
+
+<img width="656" height="350" alt="image" src="https://github.com/user-attachments/assets/344b1833-9df2-485e-a2ba-a087e4b2de15" />
+
+Une fois que nous avons fait tout ça qu'est-ce-qu'il nous reste à faire ?
+Rien. Oui oui, vous pouvez lancer le jeu et c'est bon, on a les collisions. C'est pratique quand-même :D 
+
+On peut maintenant retirer les platformes qu'on avait faites. La tilemap s'occupe de tout !
+
+<img width="1162" height="681" alt="image" src="https://github.com/user-attachments/assets/6ed18650-9877-46aa-ab0d-72c7ed9f14da" />
+
+
+
+
+
+
+
+
+
+
+
