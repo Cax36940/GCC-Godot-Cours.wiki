@@ -21,3 +21,6 @@ En fait, si vous ne voulez pas le télécharger, vous pouvez même directement l
 Tout cela permet à un peu n'importe qui, même avec un PC pas terrible, de pouvoir apprendre à faire un jeu vidéo en suivant nos forma.
 
 La version que nous allons utiliser est la **4.5**, mais nous ne faisons pas de choses très complexes et tout devrais fonctionner même sur des versions plus récentes.
+
+
+Une fois que Godot est téléchargé vous êtes prêt, il n'y a rien d'autre à faire. Vous pouvez naviguer dans les formas en utilisant le menu à droite.
