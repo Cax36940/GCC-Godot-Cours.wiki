@@ -9,7 +9,9 @@ Généralement, on va réutiliser des outils qui existent déjà et qu'on appell
 En ce qui nous concerne, nous allons utiliser le moteur de jeux Godot Engine qui viens avec son propre éditeur.
 L'intérêt pour nous de travailler avec ce moteur est qu'il est plutôt simple à prendre en main et surtout qu'il est léger ~100Mo par rapport à d'autres moteur qui nécessitent plus de ressources :)
 
-De plus, Godot est open source, donc s'il y a un problème, ou bien si on veut comprendre plus en détail comment ça fonctionne, il suffit de regarder le code ([Godot Source Code](https://github.com/godotengine/godot)) Vous pouvez même y contribuer si vous le souhaitez !
+De plus, Godot est open source, donc s'il y a un problème, ou bien si on veut comprendre plus en détail comment ça fonctionne, il suffit de regarder le code ([Godot Source Code](https://github.com/godotengine/godot)) 
+
+Vous pouvez même y contribuer si vous le souhaitez !
 
 Godot est téléchargeable sur toutes les plateformes ici : [Download Page](https://godotengine.org/download/)
 Vous pouvez aussi le télécharger directement depuis Steam, l'Epic Games Store ou bien Itch.io.
