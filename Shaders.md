@@ -1,3 +1,7 @@
+_Work In Progress_
+<!---
+
+
 Dans cette formation nous allons voir un peu les bases des shaders.
 
 Cette formation se base sur cette incroyable vidéo : [An introduction to Shader Art Coding](https://www.youtube.com/watch?v=f4s1h2YETNY)
@@ -39,3 +43,4 @@ shader pour création
 
 shader pour modification
 
+-->
